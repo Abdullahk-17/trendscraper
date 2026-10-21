@@ -74,6 +74,13 @@ def save_items(brand_id: int, items: list[Item]) -> int:
     """Upsert products and today's snapshot rows. Returns number of snapshot rows written."""
     written = 0
     with get_conn() as conn, conn.cursor() as cur:
+        # a re-run on the same day replaces that day's lists instead of leaving stale rows behind
+        for list_type, gender in {(it.list_type, it.gender) for it in items}:
+            cur.execute(
+                """DELETE FROM snapshots s USING products p
+                   WHERE s.product_id = p.id AND p.brand_id = %s AND s.snapshot_date = CURRENT_DATE
+                     AND s.list_type = %s AND s.gender = %s""",
+                (brand_id, list_type, gender))
         for it in items:
             cur.execute(
                 """

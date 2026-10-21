@@ -38,5 +38,14 @@ scrapers/*  ->  PostgreSQL (trendscraper db)  ->  analysis/  ->  dashboard + mon
 2. Double-click `setup.bat`: creates `.venv`, installs packages, creates the
    `trendscraper` database + `trend_user`, writes credentials to `.env`
 3. Double-click `run.bat` to scrape, `status.bat` to see what's stored
+4. Double-click `start_dashboard.bat` to open the web app at http://localhost:3000
+   (needs Node.js LTS; first start installs packages)
+
+## Web app (`web/`)
+
+Next.js + TypeScript + Tailwind, reading Postgres directly (credentials from the root `.env`).
+- `/` landing page: a 3D clothing rail (React Three Fiber) hung with today's real bestsellers
+- `/dashboard` overview, bestseller boards, rising and proven sellers, product rank history
+- `/api/img` image proxy so brand photos work as WebGL textures, with a drawn fallback swatch
 
 `.env` (credentials) and `data/` (browser profile, debug output) are git-ignored.

@@ -7,3 +7,6 @@ data/images/
 *.log
 data/browser-profile/
 data/debug/
+_to_delete/
+web/node_modules/
+web/.next/

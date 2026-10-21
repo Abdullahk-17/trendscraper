@@ -89,8 +89,21 @@ def scrape() -> list[Item]:
     items: list[Item] = []
     with real_browser() as page:
         page.goto(f"{BASE}/gb/", wait_until="domcontentloaded", timeout=60000)
+        try:
+            page.wait_for_load_state("networkidle", timeout=20000)   # homepage redirects once on first visit
+        except Exception:
+            pass
         polite_pause(3, 5)
-        fetch = lambda u: page.evaluate(FETCH_JS, u)
+
+        def fetch(u):
+            for attempt in range(4):
+                try:
+                    return page.evaluate(FETCH_JS, u)
+                except Exception as e:
+                    if "context was destroyed" not in str(e) and "navigation" not in str(e).lower() or attempt == 3:
+                        raise
+                    page.wait_for_load_state("domcontentloaded", timeout=30000)
+                    page.wait_for_timeout(2000)
         tree = fetch(f"/itxrest/2/catalog/store/{STORE}/{CATALOG}/category?languageId=-1&typeCatalog=1&appId=1")
         for list_type, gender, names, fallback in LISTS:
             cid = _find(tree, names) or fallback

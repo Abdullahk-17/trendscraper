@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/standard.css";
+
+/*
+  Trendrail tokens
+  paper   bleached-denim grey: the working surface
+  ink     indigo ink: text, the hero's night sky
+  dye     cobalt indigo dye: the one accent (links, focus, active filters)
+  tag     hang-tag yellow: used only for "rising" highlights
+  rise / fall: rank movement
+*/
+@theme {
+  --color-paper: #e4e8ee;
+  --color-paper-2: #d7dde6;
+  --color-card: #f3f5f8;
+  --color-ink: #121a2e;
+  --color-ink-2: #3c4660;
+  --color-ink-3: #6b7489;
+  --color-dye: #3346d3;
+  --color-tag: #f2dc6b;
+  --color-rise: #0d7a5f;
+  --color-fall: #b8432f;
+  --color-line: #c3cad6;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+
+:root { color-scheme: light; }
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+
+/* Width is the personality: condensed for display and numbers, normal for reading */
+.display { font-stretch: 62%; font-weight: 800; letter-spacing: -0.01em; line-height: 0.88; }
+.condensed { font-stretch: 75%; }
+.num { font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.wide { font-stretch: 118%; }
+
+:focus-visible { outline: 2px solid var(--color-dye); outline-offset: 2px; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
