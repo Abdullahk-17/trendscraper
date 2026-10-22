@@ -84,3 +84,37 @@ ALTER TABLE snapshots ADD COLUMN IF NOT EXISTS purchases_shown INT;
 INSERT INTO brands (name, region, base_url) VALUES ('Bershka', 'UK', 'https://www.bershka.com/gb/')
 ON CONFLICT (name, region) DO NOTHING;
 UPDATE brands SET active = FALSE WHERE name = 'H&M';
+
+-- v4: tagging. image_hex = garment colour measured from the photo; tagged_at = when tags were written
+ALTER TABLE products ADD COLUMN IF NOT EXISTS image_hex TEXT;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS tagged_at TIMESTAMPTZ;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS image_checked_at TIMESTAMPTZ;
+CREATE INDEX IF NOT EXISTS idx_tags_type_value ON product_tags (tag_type, tag_value);
+
+-- v5: analysis views ------------------------------------------------------------------------
+-- One colour per product: the colour measured from the photo when we have it, else the brand's colour name
+CREATE OR REPLACE VIEW v_product_tags AS
+SELECT product_id, tag_type, tag_value FROM product_tags
+WHERE tag_type NOT IN ('colour', 'photo_colour')
+UNION ALL
+SELECT p.id, 'colour',
+       coalesce((SELECT tag_value FROM product_tags t WHERE t.product_id = p.id AND t.tag_type = 'photo_colour' LIMIT 1),
+                (SELECT tag_value FROM product_tags t WHERE t.product_id = p.id AND t.tag_type = 'colour' LIMIT 1))
+FROM products p
+WHERE EXISTS (SELECT 1 FROM product_tags t WHERE t.product_id = p.id AND t.tag_type IN ('colour', 'photo_colour'));
+
+-- Daily share of each tag on each list: "barrel was 9% of Zara women's new-in on 21 Oct"
+CREATE OR REPLACE VIEW v_tag_daily AS
+WITH lists AS (
+    SELECT s.snapshot_date, b.region, b.name AS brand, s.list_type, s.gender, count(*) AS list_size
+    FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+    GROUP BY 1, 2, 3, 4, 5)
+SELECT s.snapshot_date, b.region, b.name AS brand, s.list_type, s.gender, t.tag_type, t.tag_value,
+       count(*) AS n, l.list_size,
+       avg(1.0 / s.rank) AS rank_weight             -- items near the top count more
+FROM snapshots s
+JOIN products p ON p.id = s.product_id
+JOIN brands b ON b.id = p.brand_id
+JOIN v_product_tags t ON t.product_id = s.product_id
+JOIN lists l ON l.snapshot_date = s.snapshot_date AND l.brand = b.name AND l.list_type = s.list_type AND l.gender = s.gender
+GROUP BY 1, 2, 3, 4, 5, 6, 7, l.list_size;

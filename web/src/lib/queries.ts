@@ -199,3 +199,125 @@ export async function product(id: number) {
     FROM snapshots WHERE product_id = ${id} ORDER BY snapshot_date`;
   return { ...p, history };
 }
+
+// ---------------------------------------------------------------- trend analysis (tags) ----
+
+export type TagTrend = {
+  tag_value: string;
+  share_now: number;          // % of products on the selected lists today
+  share_before: number | null;
+  delta: number | null;       // percentage points vs the comparison day
+  new_in_share: number | null; // % of new-in products with this tag: what brands are pushing
+  uk_share: number | null;
+  us_share: number | null;
+  n_now: number;
+};
+
+/**
+ * Share of each tag among bestsellers today vs a week ago, plus how much of new-in carries the tag.
+ * Denominators are the full size of every list that day, so a tag missing from a list counts as 0 there.
+ */
+export async function tagTrends(opts: { tagType: string; gender?: Gender; region?: "UK" | "US"; limit?: number }) {
+  const d = await dates();
+  if (!d.latest) return [];
+  const { tagType, gender, region, limit = 14 } = opts;
+  const filt = (alias: string) => sql`
+    ${gender ? sql`AND ${sql(alias)}.gender = ${gender}` : sql``}
+    ${region ? sql`AND ${sql(alias)}.region = ${region}` : sql``}`;
+  return sql<TagTrend[]>`
+    WITH tot AS (
+      SELECT s.snapshot_date, s.list_type, b.region, count(*)::float AS size
+      FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+      WHERE s.snapshot_date IN (${d.latest}::date, ${d.compare ?? d.latest}::date)
+        ${gender ? sql`AND s.gender = ${gender}` : sql``}
+        ${region ? sql`AND b.region = ${region}` : sql``}
+      GROUP BY 1, 2, 3),
+    tt AS (
+      SELECT snapshot_date, list_type, sum(size) AS size FROM tot GROUP BY 1, 2),
+    tr AS (
+      SELECT snapshot_date, list_type, region, size FROM tot),
+    agg AS (
+      SELECT v.snapshot_date, v.list_type, v.region, v.tag_value, sum(v.n)::float AS n
+      FROM v_tag_daily v
+      WHERE v.tag_type = ${tagType} AND v.snapshot_date IN (${d.latest}::date, ${d.compare ?? d.latest}::date)
+        ${filt("v")}
+      GROUP BY 1, 2, 3, 4)
+    SELECT a.tag_value,
+      round((100 * sum(a.n) FILTER (WHERE a.snapshot_date = ${d.latest}::date AND a.list_type = 'bestseller')
+        / nullif((SELECT size FROM tt WHERE snapshot_date = ${d.latest}::date AND list_type = 'bestseller'), 0))::numeric, 1)::float AS share_now,
+      ${d.compare
+        ? sql`round((100 * coalesce(sum(a.n) FILTER (WHERE a.snapshot_date = ${d.compare}::date AND a.list_type = 'bestseller'), 0)
+            / nullif((SELECT size FROM tt WHERE snapshot_date = ${d.compare}::date AND list_type = 'bestseller'), 0))::numeric, 1)::float`
+        : sql`NULL::float`} AS share_before,
+      NULL::float AS delta,
+      round((100 * coalesce(sum(a.n) FILTER (WHERE a.snapshot_date = ${d.latest}::date AND a.list_type = 'new_in'), 0)
+        / nullif((SELECT size FROM tt WHERE snapshot_date = ${d.latest}::date AND list_type = 'new_in'), 0))::numeric, 1)::float AS new_in_share,
+      round((100 * coalesce(sum(a.n) FILTER (WHERE a.snapshot_date = ${d.latest}::date AND a.list_type = 'bestseller' AND a.region = 'UK'), 0)
+        / nullif((SELECT size FROM tr WHERE snapshot_date = ${d.latest}::date AND list_type = 'bestseller' AND region = 'UK'), 0))::numeric, 1)::float AS uk_share,
+      round((100 * coalesce(sum(a.n) FILTER (WHERE a.snapshot_date = ${d.latest}::date AND a.list_type = 'bestseller' AND a.region = 'US'), 0)
+        / nullif((SELECT size FROM tr WHERE snapshot_date = ${d.latest}::date AND list_type = 'bestseller' AND region = 'US'), 0))::numeric, 1)::float AS us_share,
+      coalesce(sum(a.n) FILTER (WHERE a.snapshot_date = ${d.latest}::date AND a.list_type = 'bestseller'), 0)::int AS n_now
+    FROM agg a
+    GROUP BY a.tag_value
+    HAVING coalesce(sum(a.n) FILTER (WHERE a.snapshot_date = ${d.latest}::date AND a.list_type = 'bestseller'), 0) >= 2
+    ORDER BY share_now DESC NULLS LAST
+    LIMIT ${limit}`.then((rows) =>
+    rows.map((r) => ({ ...r, delta: r.share_before == null || !d.compare ? null : Math.round((r.share_now - r.share_before) * 10) / 10 })),
+  );
+}
+
+/** Products on today's bestseller lists carrying a given tag (for "show me the brown items"). */
+export async function productsWithTag(tagType: string, tagValue: string, gender?: Gender, limit = 18) {
+  const d = await dates();
+  if (!d.latest) return [];
+  return sql<BoardItem[]>`
+    SELECT DISTINCT ON (s.rank, p.id) p.id AS product_id, b.name AS brand, b.region, p.name, p.category, p.color, p.url, p.image_url,
+      s.list_type, s.gender, s.rank, NULL::int AS prev_rank, s.price, s.sale_price, s.currency,
+      s.purchases_shown, s.sizes_total, s.sizes_in_stock, p.first_seen::text, 0 AS days_on_list
+    FROM snapshots s
+    JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+    JOIN v_product_tags t ON t.product_id = p.id AND t.tag_type = ${tagType} AND t.tag_value = ${tagValue}
+    WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller'
+      ${gender ? sql`AND s.gender = ${gender}` : sql``}
+    ORDER BY s.rank, p.id
+    LIMIT ${limit}`;
+}
+
+// ---------------------------------------------------------------- price intelligence ----
+
+export type PriceRow = { label: string; brand: string; region: string; currency: string; n: number; p25: number; median: number; p75: number; median_pkr: number };
+
+/** Price spread of today's bestsellers by product group and brand, with a rupee median for comparison. */
+export async function priceBands(gender?: Gender) {
+  const d = await dates();
+  if (!d.latest) return [];
+  return sql<PriceRow[]>`
+    SELECT g.tag_value AS label, b.name AS brand, b.region, s.currency, count(*)::int AS n,
+      percentile_cont(0.25) WITHIN GROUP (ORDER BY coalesce(s.sale_price, s.price))::float AS p25,
+      percentile_cont(0.5)  WITHIN GROUP (ORDER BY coalesce(s.sale_price, s.price))::float AS median,
+      percentile_cont(0.75) WITHIN GROUP (ORDER BY coalesce(s.sale_price, s.price))::float AS p75,
+      (percentile_cont(0.5) WITHIN GROUP (ORDER BY coalesce(s.sale_price, s.price))
+        * CASE s.currency WHEN 'GBP' THEN 372 WHEN 'USD' THEN 281 ELSE 1 END)::float AS median_pkr
+    FROM snapshots s
+    JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+    JOIN product_tags g ON g.product_id = p.id AND g.tag_type = 'group'
+    WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller' AND s.price IS NOT NULL
+      ${gender ? sql`AND s.gender = ${gender}` : sql``}
+    GROUP BY 1, 2, 3, 4
+    HAVING count(*) >= 3
+    ORDER BY 1, median_pkr`;
+}
+
+/** How much of each brand's bestseller list is on markdown today, and average discount. */
+export async function markdowns() {
+  const d = await dates();
+  if (!d.latest) return [];
+  return sql<{ brand: string; region: string; n: number; on_sale: number; pct: number; avg_discount: number | null }[]>`
+    SELECT b.name AS brand, b.region, count(*)::int AS n,
+      count(*) FILTER (WHERE s.sale_price < s.price)::int AS on_sale,
+      round((100.0 * count(*) FILTER (WHERE s.sale_price < s.price) / count(*))::numeric, 1)::float AS pct,
+      round((100 * avg(1 - s.sale_price / s.price) FILTER (WHERE s.sale_price < s.price))::numeric, 0)::float AS avg_discount
+    FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+    WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller' AND s.price > 0
+    GROUP BY 1, 2 ORDER BY pct DESC`;
+}

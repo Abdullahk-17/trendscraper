@@ -79,6 +79,14 @@ def main(names: list[str]) -> int:
         time.sleep(60)
         failed = [n for n in failed if not run_one(n)]
 
+    print("\n=== Tagging new products ===")
+    try:
+        import tag
+        tag.main([])
+    except Exception as e:
+        print(f"  tagging FAILED: {type(e).__name__}: {e}")
+        traceback.print_exc(file=sys.stdout)
+
     ok = len(targets) - len(failed)
     print(f"\nDone: {ok}/{len(targets)} brands saved." + (f" Still failing: {', '.join(failed)}" if failed else ""))
     return 1 if failed else 0

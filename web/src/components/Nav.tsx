@@ -6,6 +6,8 @@ const ITEMS = [
   { href: "/dashboard", label: "Overview" },
   { href: "/dashboard/bestsellers", label: "Bestseller boards" },
   { href: "/dashboard/rising", label: "Rising and proven" },
+  { href: "/dashboard/trends", label: "Trend explorer" },
+  { href: "/dashboard/prices", label: "Price intelligence" },
 ];
 
 export default function Nav() {
