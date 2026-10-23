@@ -1,6 +1,10 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import { brands, dates, rising, stats, topPerBrand } from "@/lib/queries";
+import ColourSortClient from "@/components/ColourSortClient";
+import Ticker, { type TickerItem } from "@/components/Ticker";
+import Tilt from "@/components/Tilt";
+import { swatchFor } from "@/lib/colors";
+import { brands, colourSortItems, dates, rising, stats, tagTrends, topPerBrand } from "@/lib/queries";
 import { img, LIST_LABEL, money, pkr, prettyDate } from "@/lib/format";
 import { contactHref, site } from "@/lib/site";
 
@@ -38,7 +42,25 @@ const TIERS = [
 ];
 
 export default async function Home() {
-  const [d, s, top, climbers, brandList] = await Promise.all([dates(), stats(), topPerBrand(4), rising(4), brands()]);
+  const [d, s, top, climbers, brandList, colours, garments, fits, sortItems] = await Promise.all([
+    dates(), stats(), topPerBrand(4), rising(4), brands(),
+    tagTrends({ tagType: "colour", limit: 6 }), tagTrends({ tagType: "garment", limit: 6 }), tagTrends({ tagType: "fit", limit: 5 }),
+    colourSortItems(14),
+  ]);
+
+  // ticker: week-on-week movement when we have a week of history, otherwise today's share
+  const tick = (r: { tag_value: string; share_now: number; delta: number | null }, suffix = ""): TickerItem =>
+    r.delta != null && r.delta !== 0
+      ? { label: r.tag_value + suffix, value: `${r.delta > 0 ? "+" : ""}${r.delta} pts this week`, tone: r.delta > 0 ? "up" : "down" }
+      : { label: r.tag_value + suffix, value: `${r.share_now}% of bestsellers`, tone: "flat" };
+  const tickerItems: TickerItem[] = [
+    ...garments.slice(0, 5).map((r) => tick(r)),
+    ...colours.slice(0, 4).map((r) => tick(r)),
+    ...fits.slice(0, 4).map((r) => tick(r, ["mini", "midi", "maxi"].includes(r.tag_value) ? " lengths" : "")),
+  ].sort(() => 0.5 - Math.random());
+
+  const sortColumns = colours.slice(0, 6).map((c) => ({ colour: c.tag_value, share: c.share_now, swatch: swatchFor(c.tag_value) }));
+  const sortData = sortItems.map((i) => ({ id: i.product_id, src: img(i), colour: i.colour }));
 
   const cards = top.slice(0, 18).map((t) => ({
     id: t.product_id,
@@ -70,8 +92,12 @@ export default async function Home() {
           </nav>
         </header>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent px-6 pb-10 pt-32 sm:px-10 sm:pb-12">
-          <h1 className="display max-w-[16ch] text-[clamp(3rem,7.2vw,6.8rem)]">
-            What London and New York are buying, every morning.
+          <h1 className="display max-w-[16ch] text-[clamp(3rem,7.2vw,6.8rem)]" aria-label="What London and New York are buying, every morning.">
+            {"What London and New York are buying, every morning.".split(" ").map((w, i) => (
+              <span key={i} aria-hidden>
+                <span className="rise-word"><span style={{ ["--i" as string]: i } as React.CSSProperties}>{w}</span></span>{" "}
+              </span>
+            ))}
           </h1>
           <div className="pointer-events-auto mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-[46ch] text-base leading-relaxed text-white/80">
@@ -85,6 +111,8 @@ export default async function Home() {
         </div>
       </section>
 
+      <Ticker items={tickerItems} />
+
       {/* Today's number ones */}
       <section className="px-6 py-20 sm:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -96,10 +124,10 @@ export default async function Home() {
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 xl:grid-cols-6">
           {numberOnes.map((t) => (
             <Link key={t.brand} href={`/dashboard/product/${t.product_id}`} className="group block">
-              <div className="aspect-[3/4] overflow-hidden bg-paper-2">
+              <Tilt className="aspect-[3/4] overflow-hidden bg-paper-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img(t)} alt={t.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
-              </div>
+                <img src={img(t)} alt={t.name} loading="lazy" className="h-full w-full object-cover" />
+              </Tilt>
               <p className="mt-3 text-sm text-ink-3">
                 {t.brand}, {t.region === "UK" ? "London" : "New York"}
               </p>
@@ -112,6 +140,8 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      <ColourSortClient items={sortData} columns={sortColumns} />
 
       {/* How it works: a real sequence, so it is numbered */}
       <section id="how" className="border-t border-line px-6 py-20 sm:px-10">

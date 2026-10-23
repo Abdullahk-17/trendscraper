@@ -39,3 +39,25 @@ body { font-family: var(--font-sans); font-stretch: 100%; -webkit-font-smoothing
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- motion ---------- */
+.ticker-track { animation: ticker 48s linear infinite; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.tilt::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgba(255,255,255,.28), transparent 45%);
+}
+.tilt:hover::after { opacity: 1; }
+
+.rail-label { animation: label-in .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes label-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* headline: words rise into place once, on load */
+.rise-word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; }
+.rise-word > span { display: inline-block; animation: rise 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(1.1s + var(--i) * 70ms); }
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}

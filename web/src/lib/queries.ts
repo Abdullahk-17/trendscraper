@@ -321,3 +321,18 @@ export async function markdowns() {
     WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller' AND s.price > 0
     GROUP BY 1, 2 ORDER BY pct DESC`;
 }
+
+/** Today's bestsellers with a colour family, for the colour-sort scene on the landing page. */
+export async function colourSortItems(perBrand = 14) {
+  const d = await dates();
+  if (!d.latest) return [];
+  return sql<{ product_id: number; image_url: string | null; color: string | null; category: string | null; colour: string }[]>`
+    SELECT product_id, image_url, color, category, colour FROM (
+      SELECT p.id AS product_id, p.image_url, p.color, p.category, t.tag_value AS colour,
+        row_number() OVER (PARTITION BY b.id ORDER BY s.rank, s.gender) AS rn
+      FROM snapshots s
+      JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+      JOIN v_product_tags t ON t.product_id = p.id AND t.tag_type = 'colour'
+      WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller'
+    ) x WHERE rn <= ${perBrand}`;
+}

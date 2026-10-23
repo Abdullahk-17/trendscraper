@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Tilt from "./Tilt";
 import type { BoardItem } from "@/lib/queries";
 import { img, money, pkr } from "@/lib/format";
 
@@ -21,9 +22,9 @@ export default function ProductCard({ item, showBrand = true }: { item: BoardIte
       : null;
   return (
     <Link href={`/dashboard/product/${item.product_id}`} className="group block">
-      <div className="relative aspect-[3/4] overflow-hidden bg-paper-2">
+      <Tilt className="aspect-[3/4] overflow-hidden bg-paper-2" max={7}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img(item)} alt={item.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+        <img src={img(item)} alt={item.name} loading="lazy" className="h-full w-full object-cover" />
         <span className="display absolute left-2 top-1 text-5xl text-white [text-shadow:0_1px_12px_rgba(18,26,46,.55)]">
           {item.rank}
         </span>
@@ -32,7 +33,7 @@ export default function ProductCard({ item, showBrand = true }: { item: BoardIte
             {item.purchases_shown.toLocaleString()} bought
           </span>
         )}
-      </div>
+      </Tilt>
       <div className="mt-2 flex items-baseline justify-between gap-2 text-sm">
         <span className="truncate text-ink-3">{showBrand ? item.brand : item.category ?? ""}</span>
         <span className="num shrink-0"><Movement rank={item.rank} prev={item.prev_rank} /></span>
