@@ -117,7 +117,8 @@ def scrape() -> list[Item]:
                 data = fetch(f"{API}/productsArray?productIds={'%2C'.join(map(str, chunk))}"
                              f"&languageId=-1&appId=1&categoryId={cid}")
                 for p in data.get("products") or []:
-                    prods[p["id"]] = p
+                    if p.get("id") is not None:      # the API occasionally returns placeholder entries
+                        prods[p["id"]] = p
             ordered = [prods[i] for i in ids if i in prods and prods[i].get("name")]
             items += [_to_item(p, r + 1, list_type, gender, cid) for r, p in enumerate(ordered)]
             print(f"  {gender:<6} {list_type:<11} {len(ordered):>4} products  (category {cid})")
