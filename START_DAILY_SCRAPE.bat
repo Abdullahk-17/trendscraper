@@ -16,6 +16,7 @@ echo [2/4] Installing packages (first time takes a few minutes)...
 ".venv\Scripts\python.exe" -m pip install --upgrade pip -q
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt -q
 if errorlevel 1 (echo [X] Package install failed & pause & exit /b 1)
+".venv\Scripts\python.exe" -m playwright install chromium >nul 2>&1
 
 echo [3/4] Checking the database...
 ".venv\Scripts\python.exe" check_db.py

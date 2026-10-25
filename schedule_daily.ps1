@@ -7,7 +7,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 New-Item -ItemType Directory -Force -Path (Join-Path $root "data\logs") | Out-Null
 $action   = New-ScheduledTaskAction -Execute (Join-Path $root "run_scheduled.bat") -WorkingDirectory $root
 $trigger  = New-ScheduledTaskTrigger -Daily -At $Time
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+$settings = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
             -ExecutionTimeLimit (New-TimeSpan -Hours 2) -RestartCount 1 -RestartInterval (New-TimeSpan -Minutes 30)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
 Register-ScheduledTask -TaskName "Trendscraper daily" -Action $action -Trigger $trigger -Settings $settings `
@@ -15,4 +15,5 @@ Register-ScheduledTask -TaskName "Trendscraper daily" -Action $action -Trigger $
 $t = Get-ScheduledTask -TaskName "Trendscraper daily"
 Write-Host ""
 Write-Host "Scheduled: 'Trendscraper daily' runs every day at $Time (state: $($t.State))."
-Write-Host "If the laptop is off at that time, it runs the next time you log in."
+Write-Host "It wakes the laptop from sleep to run; if the laptop is off, it runs the next time you log in."
+"$(Get-Date -Format s) scheduled at $Time, state $($t.State)" | Out-File -Encoding utf8 (Join-Path $root "data\logs\schedule_status.txt")
