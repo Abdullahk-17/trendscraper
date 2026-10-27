@@ -26,7 +26,11 @@ LISTS = [
     ("new_in",     "men",   ["MEN", "Highlight", "New"],              1010874148),
 ]
 
-FETCH_JS = "async (u) => { const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + u); return r.json(); }"
+FETCH_JS = """async (u) => {
+  const r = await fetch(u, { signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + u);
+  return r.json();
+}"""
 
 
 def _find(tree: dict, names: list[str]) -> int | None:

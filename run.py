@@ -45,6 +45,48 @@ class Tee:
                 pass
 
 
+BRAND_TIME_LIMIT = 12 * 60   # seconds; a brand that takes longer is stopped and retried later
+
+
+def wait_for_internet(max_wait: int = 300) -> bool:
+    """After the laptop wakes, Wi-Fi can take a minute to reconnect. Wait for it instead of failing."""
+    import socket
+    t0 = time.time()
+    while time.time() - t0 < max_wait:
+        try:
+            socket.create_connection(("www.zara.com", 443), timeout=5).close()
+            return True
+        except OSError:
+            time.sleep(10)
+    return False
+
+
+def run_isolated(name: str) -> bool:
+    """Run one brand in a separate process so a hung browser can be killed without stopping the others."""
+    import subprocess
+    proc = subprocess.Popen([sys.executable, "-u", __file__, "--worker", name],
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    try:
+        out, _ = proc.communicate(timeout=BRAND_TIME_LIMIT)
+        print(out, end="")
+        return proc.returncode == 0
+    except subprocess.TimeoutExpired:
+        # kill the worker and any Chrome it started
+        try:
+            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True, timeout=30)
+        except Exception:
+            pass
+        try:
+            proc.kill()
+        except Exception:
+            pass
+        out = proc.stdout.read() if proc.stdout else ""
+        print(out, end="")
+        mod = SCRAPERS[name]
+        print(f"  FAILED: {mod.BRAND} took longer than {BRAND_TIME_LIMIT // 60} minutes and was stopped")
+        return False
+
+
 def run_one(name: str) -> bool:
     mod = SCRAPERS[name]
     print(f"\n=== {mod.BRAND} ({mod.REGION}) ===")
@@ -95,12 +137,14 @@ def main(names: list[str]) -> int:
 
     keep_awake(True)
     targets = [n.lower() for n in names] or list(SCRAPERS)
+    if not wait_for_internet():
+        print("  No internet after 5 minutes - trying anyway.")
     base.ensure_schema()
-    failed = [n for n in targets if not run_one(n)]
+    failed = [n for n in targets if not run_isolated(n)]
     if failed:
         print(f"\nRetrying after a short break: {', '.join(failed)}")
         time.sleep(60)
-        failed = [n for n in failed if not run_one(n)]
+        failed = [n for n in failed if not run_isolated(n)]
 
     print("\n=== Tagging new products ===")
     try:
@@ -118,4 +162,7 @@ def main(names: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--worker":
+        # child process: scrape one brand, report via exit code (output goes to the parent's log)
+        sys.exit(0 if run_one(sys.argv[2]) else 1)
     sys.exit(main(sys.argv[1:]))

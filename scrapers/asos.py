@@ -29,7 +29,7 @@ API = ("/api/product/search/v2/categories/{cid}?offset=0&limit={limit}"
 
 def _fetch(page, cid: int) -> dict:
     return page.evaluate(
-        "async (u) => { const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }",
+        "async (u) => { const r = await fetch(u, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }",
         API.format(cid=cid, limit=MAX_PER_LIST),
     )
 
