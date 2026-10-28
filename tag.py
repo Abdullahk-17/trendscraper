@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from analysis.taxonomy import tag_name
 from db.connection import get_conn
 
-IMAGE_LIMIT_DEFAULT = 600
+IMAGE_LIMIT_DEFAULT = 1500
 
 
 def tag_names(retag: bool = False) -> int:
