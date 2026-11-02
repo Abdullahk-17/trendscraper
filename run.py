@@ -141,9 +141,12 @@ def main(names: list[str]) -> int:
         print("  No internet after 5 minutes - trying anyway.")
     base.ensure_schema()
     failed = [n for n in targets if not run_isolated(n)]
-    if failed:
-        print(f"\nRetrying after a short break: {', '.join(failed)}")
-        time.sleep(60)
+    for wait in (90, 300):   # two retry rounds: short internet blips, then longer outages
+        if not failed:
+            break
+        print(f"\nRetrying in {wait // 60} min: {', '.join(failed)}")
+        time.sleep(wait)
+        wait_for_internet()
         failed = [n for n in failed if not run_isolated(n)]
 
     print("\n=== Tagging new products ===")
