@@ -80,7 +80,10 @@ def run_isolated(name: str) -> bool:
             proc.kill()
         except Exception:
             pass
-        out = proc.stdout.read() if proc.stdout else ""
+        try:
+            out = proc.stdout.read() if proc.stdout else ""
+        except Exception:
+            out = ""
         print(out, end="")
         mod = SCRAPERS[name]
         print(f"  FAILED: {mod.BRAND} took longer than {BRAND_TIME_LIMIT // 60} minutes and was stopped")
