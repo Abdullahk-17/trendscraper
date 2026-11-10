@@ -12,7 +12,6 @@ KSBL Big Data Fundamentals & Analysis course project.
 | Brand | Region | Lists | Extra signal |
 |---|---|---|---|
 | Zara | UK | New In (W/M), Bestsellers (M) | display order |
-| Bershka | UK | Best sellers + New (W/M) | per-size availability, product tags |
 | ASOS | UK | Selling Fast (W/M), Most Hyped (W), New In (W/M) | `isSellingFast` flag |
 | Abercrombie & Fitch | US | Best Selling (units ordered) + New (W/M) | "N people purchased" |
 | Urban Outfitters | US | Best Sellers + New Arrivals (W/M) | markdowns |

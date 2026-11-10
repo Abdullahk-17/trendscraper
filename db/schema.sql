@@ -107,14 +107,17 @@ WHERE EXISTS (SELECT 1 FROM product_tags t WHERE t.product_id = p.id AND t.tag_t
 CREATE OR REPLACE VIEW v_tag_daily AS
 WITH lists AS (
     SELECT s.snapshot_date, b.region, b.name AS brand, s.list_type, s.gender, count(*) AS list_size
-    FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+    FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id AND b.active
     GROUP BY 1, 2, 3, 4, 5)
 SELECT s.snapshot_date, b.region, b.name AS brand, s.list_type, s.gender, t.tag_type, t.tag_value,
        count(*) AS n, l.list_size,
        avg(1.0 / s.rank) AS rank_weight             -- items near the top count more
 FROM snapshots s
 JOIN products p ON p.id = s.product_id
-JOIN brands b ON b.id = p.brand_id
+JOIN brands b ON b.id = p.brand_id AND b.active
 JOIN v_product_tags t ON t.product_id = s.product_id
 JOIN lists l ON l.snapshot_date = s.snapshot_date AND l.brand = b.name AND l.list_type = s.list_type AND l.gender = s.gender
 GROUP BY 1, 2, 3, 4, 5, 6, 7, l.list_size;
+
+-- v6: Bershka dropped (its site is unreachable too often on the daily run); history kept but hidden
+UPDATE brands SET active = FALSE WHERE name = 'Bershka';

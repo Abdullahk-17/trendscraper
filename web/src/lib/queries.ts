@@ -48,7 +48,7 @@ export async function stats() {
       (SELECT count(*)::int FROM brands WHERE active) AS brands,
       (SELECT count(DISTINCT snapshot_date)::int FROM snapshots) AS days,
       (SELECT count(DISTINCT (b.id, s.list_type, s.gender))::int
-         FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id) AS lists`;
+         FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id AND b.active) AS lists`;
   return row;
 }
 
@@ -73,7 +73,7 @@ export async function board(opts: { brand?: string; gender?: Gender; listType?: 
          WHERE x.product_id = p.id AND x.list_type = s.list_type AND x.gender = s.gender) AS days_on_list
     FROM snapshots s
     JOIN products p ON p.id = s.product_id
-    JOIN brands b ON b.id = p.brand_id
+    JOIN brands b ON b.id = p.brand_id AND b.active
     LEFT JOIN snapshots prev ON prev.product_id = s.product_id AND prev.list_type = s.list_type
       AND prev.gender = s.gender AND prev.snapshot_date = ${d.compare}::date
     WHERE s.snapshot_date = ${d.latest}::date
@@ -95,7 +95,7 @@ export async function topPerBrand(perBrand = 4) {
         s.purchases_shown, s.sizes_total, s.sizes_in_stock, p.first_seen::text, 0 AS days_on_list,
         row_number() OVER (PARTITION BY b.id ORDER BY
           CASE s.list_type WHEN 'bestseller' THEN 0 WHEN 'featured' THEN 1 ELSE 2 END, s.rank, s.gender) AS rn
-      FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+      FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id AND b.active
       WHERE s.snapshot_date = ${d.latest}::date AND b.active
     ) t WHERE rn <= ${perBrand}
     ORDER BY rn, brand`;
@@ -113,7 +113,7 @@ export async function rising(limit = 24, gender?: Gender) {
     FROM snapshots s
     JOIN snapshots prev ON prev.product_id = s.product_id AND prev.list_type = s.list_type
       AND prev.gender = s.gender AND prev.snapshot_date = ${d.compare}::date
-    JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+    JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id AND b.active
     WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller'
       ${gender ? sql`AND s.gender = ${gender}` : sql``}
       AND prev.rank - s.rank > 0
@@ -138,7 +138,7 @@ export async function proven(limit = 24, minDays = 7) {
     FROM t
     JOIN snapshots s ON s.product_id = t.product_id AND s.list_type = t.list_type AND s.gender = t.gender
       AND s.snapshot_date = ${d.latest}::date
-    JOIN products p ON p.id = t.product_id JOIN brands b ON b.id = p.brand_id
+    JOIN products p ON p.id = t.product_id JOIN brands b ON b.id = p.brand_id AND b.active
     ORDER BY t.top20_days DESC, s.rank
     LIMIT ${limit}`;
 }
@@ -189,7 +189,7 @@ export async function product(id: number) {
       url: string | null; image_url: string | null; gender: string | null; first_seen: string; last_seen: string }[]
   >`SELECT p.id, b.name AS brand, b.region, p.name, p.category, p.color, p.url, p.image_url, p.gender,
       p.first_seen::text, p.last_seen::text
-    FROM products p JOIN brands b ON b.id = p.brand_id WHERE p.id = ${id}`;
+    FROM products p JOIN brands b ON b.id = p.brand_id AND b.active WHERE p.id = ${id}`;
   if (!p) return null;
   const history = await sql<
     { date: string; list_type: string; gender: string; rank: number; price: number | null; sale_price: number | null;
@@ -227,7 +227,7 @@ export async function tagTrends(opts: { tagType: string; gender?: Gender; region
   return sql<TagTrend[]>`
     WITH tot AS (
       SELECT s.snapshot_date, s.list_type, b.region, count(*)::float AS size
-      FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+      FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id AND b.active
       WHERE s.snapshot_date IN (${d.latest}::date, ${d.compare ?? d.latest}::date)
         ${gender ? sql`AND s.gender = ${gender}` : sql``}
         ${region ? sql`AND b.region = ${region}` : sql``}
@@ -275,7 +275,7 @@ export async function productsWithTag(tagType: string, tagValue: string, gender?
       s.list_type, s.gender, s.rank, NULL::int AS prev_rank, s.price, s.sale_price, s.currency,
       s.purchases_shown, s.sizes_total, s.sizes_in_stock, p.first_seen::text, 0 AS days_on_list
     FROM snapshots s
-    JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+    JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id AND b.active
     JOIN v_product_tags t ON t.product_id = p.id AND t.tag_type = ${tagType} AND t.tag_value = ${tagValue}
     WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller'
       ${gender ? sql`AND s.gender = ${gender}` : sql``}
@@ -299,7 +299,7 @@ export async function priceBands(gender?: Gender) {
       (percentile_cont(0.5) WITHIN GROUP (ORDER BY coalesce(s.sale_price, s.price))
         * CASE s.currency WHEN 'GBP' THEN 372 WHEN 'USD' THEN 281 ELSE 1 END)::float AS median_pkr
     FROM snapshots s
-    JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+    JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id AND b.active
     JOIN product_tags g ON g.product_id = p.id AND g.tag_type = 'group'
     WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller' AND s.price IS NOT NULL
       ${gender ? sql`AND s.gender = ${gender}` : sql``}
@@ -317,7 +317,7 @@ export async function markdowns() {
       count(*) FILTER (WHERE s.sale_price < s.price)::int AS on_sale,
       round((100.0 * count(*) FILTER (WHERE s.sale_price < s.price) / count(*))::numeric, 1)::float AS pct,
       round((100 * avg(1 - s.sale_price / s.price) FILTER (WHERE s.sale_price < s.price))::numeric, 0)::float AS avg_discount
-    FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+    FROM snapshots s JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id AND b.active
     WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller' AND s.price > 0
     GROUP BY 1, 2 ORDER BY pct DESC`;
 }
@@ -331,7 +331,7 @@ export async function colourSortItems(perBrand = 14) {
       SELECT p.id AS product_id, p.image_url, p.color, p.category, t.tag_value AS colour,
         row_number() OVER (PARTITION BY b.id ORDER BY s.rank, s.gender) AS rn
       FROM snapshots s
-      JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id
+      JOIN products p ON p.id = s.product_id JOIN brands b ON b.id = p.brand_id AND b.active
       JOIN v_product_tags t ON t.product_id = p.id AND t.tag_type = 'colour'
       WHERE s.snapshot_date = ${d.latest}::date AND s.list_type = 'bestseller'
     ) x WHERE rn <= ${perBrand}`;

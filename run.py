@@ -10,11 +10,10 @@ import time
 import traceback
 from pathlib import Path
 
-from scrapers import abercrombie, american_eagle, asos, base, bershka, urban_outfitters, zara
+from scrapers import abercrombie, american_eagle, asos, base, urban_outfitters, zara
 
 SCRAPERS = {
     "zara": zara,
-    "bershka": bershka,
     "asos": asos,
     "abercrombie": abercrombie,
     "uo": urban_outfitters,

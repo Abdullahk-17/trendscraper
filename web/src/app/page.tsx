@@ -12,7 +12,6 @@ export const dynamic = "force-dynamic";
 
 const SIGNALS: Record<string, { lists: string; extra: string }> = {
   Zara: { lists: "New in for women and men, men's bestsellers", extra: "The order Zara chooses to feature" },
-  Bershka: { lists: "Best sellers and new in, women and men", extra: "Which sizes are selling out" },
   ASOS: { lists: "Selling fast, most hyped, new in", extra: "ASOS's own selling-fast flag" },
   "Abercrombie & Fitch": { lists: "Best selling, ranked by units ordered", extra: "How many people bought it" },
   "Urban Outfitters": { lists: "Best sellers and new arrivals", extra: "Markdowns as they happen" },
@@ -101,7 +100,7 @@ export default async function Home() {
           </h1>
           <div className="pointer-events-auto mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-[46ch] text-base leading-relaxed text-white/80">
-              Trendrail reads the bestseller lists of six global fashion brands each day, so your design team sees
+              Trendrail reads the bestseller lists of five global fashion brands each day, so your design team sees
               what is selling abroad months before it reaches Lahore and Karachi.
             </p>
             <p className="num text-sm text-white/60">
@@ -191,7 +190,7 @@ export default async function Home() {
 
       {/* What we read */}
       <section className="px-6 py-20 sm:px-10">
-        <h2 className="display mb-10 text-6xl sm:text-7xl">Six brands, read daily</h2>
+        <h2 className="display mb-10 text-6xl sm:text-7xl">Five brands, read daily</h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left">
             <thead className="text-sm text-ink-3">
