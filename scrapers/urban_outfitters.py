@@ -70,7 +70,11 @@ def _to_item(p: dict, rank: int, list_type: str, gender: str) -> Item:
 def _load(page, url: str) -> dict | None:
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
     for _ in range(12):
-        data = page.evaluate(EXTRACT_JS)
+        try:
+            data = page.evaluate(EXTRACT_JS)
+        except Exception:
+            # the page sometimes redirects itself right after loading; wait and read the new page
+            data = None
         if data and data["tiles"]:
             return data
         page.wait_for_timeout(1500)
