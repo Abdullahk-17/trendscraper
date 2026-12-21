@@ -1,13 +1,15 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { brands, categoryMix, colorShift, dates, rising, stats, topPerBrand } from "@/lib/queries";
+import { categoryMix, colorShift, dates, rising, stats, topPerBrand } from "@/lib/queries";
 import { prettyDate } from "@/lib/format";
+import { designList, designName, designSlug } from "@/lib/designs";
 import { swatchFor } from "@/lib/colors";
 
 export default async function Overview() {
-  const [d, s, top, colors, cats, climbers, brandList] = await Promise.all([
-    dates(), stats(), topPerBrand(1), colorShift(), categoryMix(), rising(6), brands(),
+  const [d, s, top, colors, cats, climbers] = await Promise.all([
+    dates(), stats(), topPerBrand(1), colorShift(), categoryMix(), rising(6),
   ]);
+  const designs = await designList();
   const maxColor = Math.max(1, ...colors.map((c) => Math.max(c.now, c.before ?? 0)));
   const maxCat = Math.max(1, ...cats.map((c) => c.n));
 
@@ -16,11 +18,29 @@ export default async function Overview() {
       <header>
         <h1 className="display text-6xl sm:text-7xl">This morning</h1>
         <p className="mt-3 max-w-[70ch] text-lg leading-relaxed text-ink-2">
-          {s.lists} lists across {s.brands} brands, checked {prettyDate(d.latest)}. {s.products.toLocaleString()} products
+          {s.lists} bestseller and new-in lists, checked {prettyDate(d.latest)}. {s.products.toLocaleString()} products
           tracked over {s.days} {s.days === 1 ? "day" : "days"}
           {d.compare ? `, compared here with ${prettyDate(d.compare)}.` : ". Movement shows up once a week of history has built."}
         </p>
       </header>
+
+      {designs.length > 0 && (
+        <section>
+          <div className="mb-5 flex items-end justify-between">
+            <h2 className="text-2xl font-semibold">Designs moving this week</h2>
+            <Link href="/dashboard/designs" className="text-dye hover:underline">All design trends</Link>
+          </div>
+          <div className="grid gap-px border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">
+            {designs.slice(0, 4).map((x, i) => (
+              <Link key={designSlug(x)} href={`/dashboard/designs/${designSlug(x)}`} className="group bg-card p-5 transition-colors hover:bg-paper">
+                <p className="num text-xs text-ink-3">0{i + 1} · {x.status}</p>
+                <p className="display mt-2 text-3xl capitalize leading-none group-hover:text-dye">{designName(x)}</p>
+                <p className="mt-3 text-sm text-ink-2">{x.of_garment}% of {x.garment} · {x.growth == null ? "new this week" : `${x.growth > 0 ? "+" : ""}${x.growth}% on the week`}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section>
         <div className="mb-5 flex items-end justify-between">
@@ -91,23 +111,6 @@ export default async function Overview() {
         </section>
       )}
 
-      <section>
-        <h2 className="text-2xl font-semibold">Last scrape</h2>
-        <table className="mt-4 w-full max-w-2xl text-left">
-          <tbody>
-            {brandList.map((b) => (
-              <tr key={b.name} className="border-b border-line">
-                <td className="py-2.5 pr-4">{b.name}</td>
-                <td className="py-2.5 pr-4 text-ink-3">{b.region}</td>
-                <td className={`py-2.5 pr-4 ${b.last_status === "ok" ? "text-rise" : "text-fall"}`}>
-                  {b.last_status === "ok" ? "Saved" : b.last_status === "failed" ? "Failed" : "Not run yet"}
-                </td>
-                <td className="num py-2.5 text-ink-3">{b.last_run ? new Date(b.last_run).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : ""}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
     </div>
   );
 }

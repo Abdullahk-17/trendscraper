@@ -1,10 +1,12 @@
+import { access } from "@/lib/access";
+import Locked from "@/components/Locked";
 import Chip from "@/components/Chip";
 import { markdowns, priceBands, type Gender, type PriceRow } from "@/lib/queries";
 import { money } from "@/lib/format";
 
 type SP = Promise<{ gender?: string }>;
 
-export default async function Prices({ searchParams }: { searchParams: SP }) {
+async function PricesFull({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const gender = sp.gender === "men" ? "men" : sp.gender === "women" ? "women" : undefined;
   const [bands, md] = await Promise.all([priceBands(gender as Gender | undefined), markdowns()]);
@@ -86,4 +88,22 @@ export default async function Prices({ searchParams }: { searchParams: SP }) {
       </section>
     </div>
   );
+}
+
+
+export default async function PricesGate(props: Parameters<typeof PricesFull>[0]) {
+  const a = await access();
+  if (!a.full) {
+    return (
+      <div>
+        <h1 className="display text-6xl sm:text-7xl">Price intelligence</h1>
+        <p className="mt-3 max-w-[60ch] text-lg text-ink-2">Part of the full dashboard on the Growth and Premium plans.</p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <Locked title="Price intelligence" level={a.level} height={300} />
+          <Locked title="Charts and downloadable PDF" level={a.level} height={300} />
+        </div>
+      </div>
+    );
+  }
+  return PricesFull(props);
 }

@@ -115,3 +115,20 @@ GROUP BY 1, 2, 3, 4, 5, 6, 7, s.list_size;
 
 -- v6: Bershka dropped (its site is unreachable too often on the daily run); history kept but hidden
 UPDATE brands SET active = FALSE WHERE name = 'Bershka';
+
+-- v7: subscriptions bought through the website's demo checkout
+CREATE TABLE IF NOT EXISTS subscriptions (
+    id             SERIAL PRIMARY KEY,
+    plan_id        TEXT NOT NULL,
+    billing        TEXT NOT NULL DEFAULT 'monthly',
+    amount_pkr     INT  NOT NULL,
+    brand_name     TEXT NOT NULL,
+    contact_name   TEXT NOT NULL,
+    email          TEXT NOT NULL,
+    phone          TEXT,
+    city           TEXT,
+    payment_method TEXT NOT NULL,
+    status         TEXT NOT NULL DEFAULT 'active',
+    started_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+    renews_at      TIMESTAMPTZ NOT NULL
+);

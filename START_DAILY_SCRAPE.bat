@@ -30,7 +30,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0schedule_daily.ps1" -T
 if errorlevel 1 echo [!] Could not create the daily schedule - send Claude a screenshot.
 
 echo.
-echo Running todays scrape now (5-8 minutes). Leave any Chrome window alone.
+echo Running today's scrape now (5-8 minutes). Leave any Chrome window alone.
 ".venv\Scripts\python.exe" -u run.py
 echo.
 pause

@@ -1,8 +1,10 @@
+import { access } from "@/lib/access";
+import Locked from "@/components/Locked";
 import ProductCard from "@/components/ProductCard";
 import { dates, proven, rising } from "@/lib/queries";
 import { prettyDate } from "@/lib/format";
 
-export default async function Rising() {
+async function RisingFull() {
   const [d, up, steady] = await Promise.all([dates(), rising(24), proven(24, 7)]);
   return (
     <div className="space-y-16">
@@ -39,4 +41,22 @@ export default async function Rising() {
       </section>
     </div>
   );
+}
+
+
+export default async function RisingGate() {
+  const a = await access();
+  if (!a.full) {
+    return (
+      <div>
+        <h1 className="display text-6xl sm:text-7xl">Rising and proven styles</h1>
+        <p className="mt-3 max-w-[60ch] text-lg text-ink-2">Part of the full dashboard on the Growth and Premium plans.</p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <Locked title="Rising and proven styles" level={a.level} height={300} />
+          <Locked title="Charts and downloadable PDF" level={a.level} height={300} />
+        </div>
+      </div>
+    );
+  }
+  return RisingFull();
 }

@@ -1,0 +1,513 @@
+id,brand_id,started_at,finished_at,status,items_found,error
+1,1,2026-10-20 17:55:03.801484+05,2026-10-20 17:55:20.459726+05,ok,600,
+2,1,2026-10-20 17:58:11.932343+05,2026-10-20 17:58:26.09347+05,ok,600,
+3,2,2026-10-20 17:58:26.180397+05,2026-10-20 17:58:30.037418+05,failed,0,"RuntimeError: No product data on https://www2.hm.com/en_gb/ladies/shop-by-product/view-all.html (possibly blocked, got 2730 bytes)"
+4,1,2026-10-20 18:03:01.403929+05,2026-10-20 18:03:17.169414+05,ok,600,
+5,2,2026-10-20 18:03:17.229356+05,2026-10-20 18:03:58.48905+05,failed,0,RuntimeError: No product data on https://www2.hm.com/en_gb/ladies/shop-by-product/view-all.html (bot check did not clear)
+6,3,2026-10-20 18:03:58.577348+05,2026-10-20 18:04:23.922431+05,ok,1000,
+7,1,2026-10-20 18:05:21.125729+05,2026-10-20 18:05:37.743881+05,ok,600,
+8,2,2026-10-20 18:05:37.825395+05,2026-10-20 18:06:35.529067+05,failed,0,RuntimeError: No product data on https://www2.hm.com/en_gb/ladies/shop-by-product/view-all.html (bot check did not clear)
+9,3,2026-10-20 18:06:35.737895+05,2026-10-20 18:07:02.380513+05,ok,1000,
+10,2,2026-10-20 18:11:36.989504+05,2026-10-20 18:12:37.897371+05,failed,0,RuntimeError: No product data on https://www2.hm.com/en_gb/ladies/shop-by-product/view-all.html (bot check did not clear: TimeoutError)
+11,1,2026-10-20 18:13:00.536459+05,2026-10-20 18:13:15.866834+05,ok,600,
+12,2,2026-10-20 18:13:16.052532+05,2026-10-20 18:14:13.368314+05,failed,0,RuntimeError: No product data on https://www2.hm.com/en_gb/ladies/shop-by-product/view-all.html (bot check did not clear: TimeoutError)
+13,3,2026-10-20 18:14:13.547863+05,2026-10-20 18:14:44.385013+05,ok,1000,
+14,4,2026-10-20 18:14:44.501334+05,2026-10-20 18:16:15.885263+05,ok,720,
+15,5,2026-10-20 18:16:16.044694+05,2026-10-20 18:17:14.340459+05,ok,526,
+16,1,2026-10-20 19:30:38.657733+05,2026-10-20 19:30:56.362207+05,ok,600,
+17,31,2026-10-20 19:30:56.426015+05,2026-10-20 19:31:08.940937+05,failed,0,"Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation"
+18,3,2026-10-20 19:31:09.176175+05,2026-10-20 19:31:36.636211+05,ok,1000,
+19,4,2026-10-20 19:31:36.779379+05,2026-10-20 19:33:02.267971+05,ok,720,
+20,5,2026-10-20 19:33:02.482101+05,2026-10-20 19:33:59.313498+05,ok,526,
+21,6,2026-10-20 19:33:59.404804+05,2026-10-20 19:35:02.772079+05,ok,230,
+22,1,2026-10-21 11:35:55.096723+05,2026-10-21 11:36:12.869971+05,ok,600,
+23,31,2026-10-21 11:36:12.93775+05,2026-10-21 11:40:10.203411+05,failed,0,KeyError: 'id'
+24,3,2026-10-21 11:40:10.538198+05,2026-10-21 11:41:29.538689+05,ok,1000,
+25,4,2026-10-21 11:41:29.755309+05,2026-10-21 11:41:36.646534+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+26,5,2026-10-21 11:41:36.791124+05,2026-10-21 11:42:28.19526+05,ok,547,
+27,6,2026-10-21 11:42:28.330466+05,2026-10-21 11:43:33.122912+05,ok,201,
+28,1,2026-10-22 19:19:18.637719+05,2026-10-22 19:19:18.834249+05,failed,0,"DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+29,31,2026-10-22 19:19:19.070801+05,,running,0,
+30,1,2026-10-25 00:48:58.461925+05,2026-10-25 00:49:15.702218+05,ok,600,
+31,31,2026-10-25 00:49:15.883844+05,2026-10-25 00:53:30.232824+05,failed,0,KeyError: 'id'
+32,3,2026-10-25 00:53:30.831847+05,2026-10-25 00:54:06.993239+05,ok,1000,
+33,4,2026-10-25 00:54:07.171251+05,2026-10-25 00:55:43.914529+05,failed,0,"Error: Page.goto: net::ERR_NETWORK_IO_SUSPENDED at https://www.abercrombie.com/shop/wd/mens-new-arrivals
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/mens-new-arrivals"", waiting until ""domcontentloaded""
+"
+34,5,2026-10-25 00:55:44.022919+05,2026-10-25 01:19:50.643002+05,failed,0,"Error: BrowserType.launch_persistent_context: Executable doesn't exist at C:\Users\khana\AppData\Local\ms-playwright\chromium-1248\chrome-win64\chrome.exe
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝"
+35,6,2026-10-25 01:19:50.863745+05,2026-10-25 01:20:40.402921+05,ok,150,
+36,31,2026-10-25 01:21:40.471522+05,,running,0,
+37,1,2026-10-25 22:45:50.262201+05,2026-10-25 22:46:28.759157+05,ok,600,
+38,31,2026-10-25 22:46:29.407328+05,,running,0,
+39,1,2026-10-27 10:41:34.163446+05,2026-10-27 10:41:34.554903+05,failed,0,"DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+40,31,2026-10-27 10:41:34.814236+05,2026-10-27 10:45:57.340486+05,ok,790,
+41,3,2026-10-27 10:45:57.416824+05,2026-10-27 10:46:49.520824+05,ok,1000,
+42,4,2026-10-27 10:46:49.584881+05,2026-10-27 10:47:56.029586+05,ok,720,
+43,5,2026-10-27 10:47:56.086347+05,2026-10-27 10:48:49.646626+05,ok,548,
+44,6,2026-10-27 10:48:49.716045+05,2026-10-27 10:49:35.547734+05,ok,203,
+45,1,2026-10-27 10:50:35.632798+05,2026-10-27 10:50:55.188069+05,ok,600,
+46,1,2026-10-27 11:00:07.590408+05,2026-10-27 11:00:20.394029+05,ok,600,
+47,31,2026-10-27 11:00:21.572816+05,2026-10-27 11:04:28.885996+05,ok,790,
+48,3,2026-10-27 11:04:30.369689+05,2026-10-27 11:04:55.755571+05,ok,1000,
+49,4,2026-10-27 11:04:56.626312+05,2026-10-27 11:05:01.37027+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+50,5,2026-10-27 11:05:02.348281+05,2026-10-27 11:05:50.732211+05,ok,548,
+51,6,2026-10-27 11:05:51.689845+05,2026-10-27 11:06:36.733338+05,ok,207,
+52,4,2026-10-27 11:07:37.781391+05,2026-10-27 11:08:32.447056+05,ok,720,
+53,1,2026-10-29 11:00:08.187818+05,2026-10-29 11:00:22.73269+05,ok,600,
+54,31,2026-10-29 11:00:24.074061+05,2026-10-29 11:04:46.620556+05,ok,789,
+55,3,2026-10-29 11:04:48.541184+05,2026-10-29 11:04:52.602894+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+56,4,2026-10-29 11:04:53.547259+05,2026-10-29 11:05:47.772967+05,ok,720,
+57,5,2026-10-29 11:05:48.856258+05,2026-10-29 11:06:29.139144+05,ok,536,
+58,6,2026-10-29 11:06:30.096241+05,2026-10-29 11:07:15.524015+05,ok,216,
+59,3,2026-10-29 11:08:16.545212+05,2026-10-29 11:08:18.451055+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+60,1,2026-11-02 13:17:40.315003+05,2026-11-02 13:17:57.697006+05,ok,600,
+61,31,2026-11-02 13:17:58.859726+05,2026-11-02 13:18:06.777299+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bershka.com/gb/
+Call log:
+  - navigating to ""https://www.bershka.com/gb/"", waiting until ""domcontentloaded""
+"
+62,3,2026-11-02 13:18:07.858298+05,2026-11-02 13:18:32.974738+05,ok,1000,
+63,4,2026-11-02 13:18:34.768831+05,2026-11-02 13:19:51.919475+05,ok,720,
+64,5,2026-11-02 13:19:55.48106+05,2026-11-02 13:20:45.559534+05,ok,547,
+65,6,2026-11-02 13:20:46.876888+05,2026-11-02 13:21:35.669396+05,ok,204,
+123,6,2026-11-11 11:35:30.117477+05,2026-11-11 11:37:51.245495+05,ok,200,
+124,5,2026-11-11 11:39:25.845657+05,2026-11-11 11:40:49.581574+05,ok,583,
+66,31,2026-11-02 13:22:36.68262+05,2026-11-02 13:22:38.790372+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bershka.com/gb/
+Call log:
+  - navigating to ""https://www.bershka.com/gb/"", waiting until ""domcontentloaded""
+"
+67,31,2026-11-02 16:03:34.406863+05,2026-11-02 16:03:46.476192+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bershka.com/gb/
+Call log:
+  - navigating to ""https://www.bershka.com/gb/"", waiting until ""domcontentloaded""
+"
+68,31,2026-11-02 16:05:17.971722+05,2026-11-02 16:05:22.349875+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bershka.com/gb/
+Call log:
+  - navigating to ""https://www.bershka.com/gb/"", waiting until ""domcontentloaded""
+"
+69,31,2026-11-02 16:10:23.725447+05,2026-11-02 16:16:03.928501+05,ok,791,
+70,1,2026-11-03 11:00:16.259985+05,2026-11-03 11:00:33.456019+05,ok,600,
+71,31,2026-11-03 11:00:34.485544+05,2026-11-03 11:03:31.036553+05,ok,791,
+72,3,2026-11-03 11:03:32.137947+05,2026-11-03 11:03:57.66509+05,ok,1000,
+73,4,2026-11-03 11:03:58.515969+05,2026-11-03 11:04:56.91618+05,ok,720,
+74,5,2026-11-03 11:04:58.018663+05,2026-11-03 11:05:19.861825+05,failed,0,"Error: Page.goto: net::ERR_ABORTED at https://www.urbanoutfitters.com/womens-new-arrivals
+Call log:
+  - navigating to ""https://www.urbanoutfitters.com/womens-new-arrivals"", waiting until ""domcontentloaded""
+"
+75,6,2026-11-03 11:05:20.628152+05,2026-11-03 11:06:04.19813+05,ok,225,
+76,5,2026-11-03 11:07:35.824391+05,2026-11-03 11:08:22.196908+05,ok,538,
+77,1,2026-11-04 11:28:45.42027+05,2026-11-04 11:28:59.675371+05,ok,600,
+78,31,2026-11-04 11:29:00.486953+05,2026-11-04 11:29:04.935426+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bershka.com/gb/
+Call log:
+  - navigating to ""https://www.bershka.com/gb/"", waiting until ""domcontentloaded""
+"
+79,3,2026-11-04 11:29:05.811847+05,2026-11-04 11:29:32.577595+05,ok,1000,
+80,4,2026-11-04 11:29:33.43009+05,2026-11-04 11:30:33.315037+05,ok,720,
+81,5,2026-11-04 11:30:34.164518+05,2026-11-04 11:31:18.802354+05,ok,558,
+82,6,2026-11-04 11:31:19.546584+05,2026-11-04 11:32:04.594016+05,ok,346,
+83,31,2026-11-04 11:33:35.681015+05,2026-11-04 11:37:15.432365+05,ok,792,
+84,1,2026-11-05 13:37:23.475783+05,2026-11-05 13:37:38.69209+05,ok,600,
+85,31,2026-11-05 13:37:42.349708+05,2026-11-05 13:38:12.408727+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bershka.com/gb/
+Call log:
+  - navigating to ""https://www.bershka.com/gb/"", waiting until ""domcontentloaded""
+"
+86,3,2026-11-05 13:38:16.610503+05,2026-11-05 13:38:52.30815+05,failed,0,"Error: Page.evaluate: TypeError: Failed to fetch
+    at https://creativeassets.asosservices.com/js/cx-nrelic.js:9:16384
+    at https://s2.go-mpulse.net/boomerang/KEKMC-5QPEH-Y5FHE-8AH54-JDSN3:10:109911
+    at eval (eval at evaluate (:370:30), <anonymous>:1:32)
+    at UtilityScript.evaluate (<anonymous>:377:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+87,1,2026-11-05 13:55:50.944652+05,2026-11-05 13:56:05.574187+05,ok,600,
+88,31,2026-11-05 13:56:08.025868+05,2026-11-05 14:03:47.489945+05,ok,789,
+89,3,2026-11-05 14:03:51.956069+05,2026-11-05 14:04:38.485631+05,ok,1000,
+90,4,2026-11-05 14:04:41.580694+05,2026-11-05 14:07:17.820833+05,ok,720,
+91,5,2026-11-05 14:07:22.534526+05,2026-11-05 14:08:44.792351+05,ok,561,
+92,6,2026-11-05 14:08:45.938785+05,2026-11-05 14:09:34.671977+05,ok,221,
+93,1,2026-11-07 14:27:45.409904+05,2026-11-07 14:28:14.591272+05,ok,600,
+94,31,2026-11-07 14:28:28.526542+05,,running,0,
+95,3,2026-11-07 14:40:20.245141+05,2026-11-07 14:40:26.899716+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+96,4,2026-11-07 14:40:27.782423+05,2026-11-07 14:41:37.773563+05,ok,720,
+97,5,2026-11-07 14:41:40.071969+05,2026-11-07 14:42:26.850128+05,ok,585,
+98,6,2026-11-07 14:42:28.272598+05,2026-11-07 14:43:17.996831+05,ok,299,
+99,31,2026-11-07 14:44:49.862894+05,2026-11-07 14:48:38.004695+05,ok,787,
+100,3,2026-11-07 14:48:39.215873+05,2026-11-07 14:48:41.713353+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+101,3,2026-11-07 14:53:42.856766+05,2026-11-07 14:53:44.586224+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+102,1,2026-11-09 11:00:17.661534+05,2026-11-09 11:00:34.97355+05,ok,600,
+103,31,2026-11-09 11:00:36.881587+05,2026-11-09 11:02:32.680147+05,failed,0,"Error: Page.evaluate: TypeError: Failed to fetch
+    at M66 (https://bdyoomvaq5bp.eu.wpi.jscrambler.com/vdeeiy1cogif/1588655105.js:1:357232)
+    at c9 (https://bdyoomvaq5bp.eu.wpi.jscrambler.com/vdeeiy1cogif/1588655105.js:1:357317)
+    at Z$E (https://bdyoomvaq5bp.eu.wpi.jscrambler.com/vdeeiy1cogif/1588655105.js:1:360281)
+    at K4j (https://bdyoomvaq5bp.eu.wpi.jscrambler.com/vdeeiy1cogif/1588655105.js:1:275249)
+    at eval (eval at evaluate (:370:30), <anonymous>:2:19)
+    at UtilityScript.evaluate (<anonymous>:377:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+104,3,2026-11-09 11:02:37.777399+05,2026-11-09 11:03:44.100819+05,ok,1000,
+105,4,2026-11-09 11:03:46.560105+05,2026-11-09 11:03:53.435856+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+106,5,2026-11-09 11:03:56.549153+05,2026-11-09 11:04:55.401139+05,ok,569,
+107,6,2026-11-09 11:04:59.003537+05,2026-11-09 11:06:01.720035+05,ok,231,
+108,31,2026-11-09 14:24:50.278371+05,2026-11-09 14:30:50.86759+05,ok,787,
+109,4,2026-11-09 14:30:59.02029+05,2026-11-09 14:31:12.535226+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+110,4,2026-11-09 14:36:21.357913+05,2026-11-09 14:36:51.227867+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+111,1,2026-11-10 15:14:34.00039+05,2026-11-10 15:14:52.208249+05,ok,600,
+112,31,2026-11-10 15:14:54.920436+05,2026-11-10 15:15:12.851681+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bershka.com/gb/
+Call log:
+  - navigating to ""https://www.bershka.com/gb/"", waiting until ""domcontentloaded""
+"
+113,3,2026-11-10 15:15:15.654309+05,2026-11-10 15:15:48.952523+05,ok,1000,
+114,4,2026-11-10 15:15:51.921055+05,2026-11-10 15:17:33.739382+05,ok,720,
+115,5,2026-11-10 15:17:36.461908+05,2026-11-10 15:18:43.140029+05,ok,572,
+116,6,2026-11-10 15:18:46.33704+05,2026-11-10 15:20:11.655392+05,ok,231,
+117,31,2026-11-10 15:21:45.154495+05,2026-11-10 15:21:52.581836+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bershka.com/gb/
+Call log:
+  - navigating to ""https://www.bershka.com/gb/"", waiting until ""domcontentloaded""
+"
+118,31,2026-11-10 15:27:01.993992+05,2026-11-10 15:27:16.301846+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bershka.com/gb/
+Call log:
+  - navigating to ""https://www.bershka.com/gb/"", waiting until ""domcontentloaded""
+"
+119,1,2026-11-11 11:31:24.095546+05,2026-11-11 11:31:44.552773+05,ok,600,
+120,3,2026-11-11 11:31:47.505618+05,2026-11-11 11:32:40.847823+05,ok,1000,
+121,4,2026-11-11 11:32:44.62588+05,2026-11-11 11:35:04.493664+05,ok,720,
+122,5,2026-11-11 11:35:08.295865+05,2026-11-11 11:35:25.18619+05,failed,0,"Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation"
+125,1,2026-11-12 17:38:19.089298+05,2026-11-12 17:38:37.537174+05,ok,600,
+126,3,2026-11-12 17:38:40.451269+05,2026-11-12 17:39:31.065206+05,ok,1000,
+127,4,2026-11-12 17:39:34.061147+05,2026-11-12 17:41:30.012402+05,ok,720,
+128,5,2026-11-12 17:41:33.34846+05,2026-11-12 17:41:45.733849+05,failed,0,"Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation"
+129,6,2026-11-12 17:41:48.845418+05,2026-11-12 17:43:26.057318+05,ok,205,
+130,5,2026-11-12 17:45:22.16161+05,2026-11-12 17:46:43.812855+05,ok,588,
+131,1,2026-11-13 19:36:06.038166+05,2026-11-13 19:36:23.585525+05,ok,600,
+132,3,2026-11-13 19:36:24.98818+05,2026-11-13 19:37:06.038137+05,ok,997,
+133,4,2026-11-13 19:37:08.769407+05,2026-11-13 19:37:15.237823+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+134,5,2026-11-13 19:37:17.131235+05,2026-11-13 19:38:26.938517+05,ok,585,
+135,6,2026-11-13 19:38:28.876122+05,2026-11-13 19:39:26.810977+05,ok,240,
+136,4,2026-11-13 19:40:58.776795+05,2026-11-13 19:41:02.744202+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+137,4,2026-11-13 19:46:08.683306+05,2026-11-13 19:46:21.498922+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+138,1,2026-11-14 14:15:14.848824+05,2026-11-14 14:15:42.198671+05,ok,600,
+139,3,2026-11-14 14:15:43.17071+05,2026-11-14 14:15:48.969437+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+140,4,2026-11-14 14:15:49.980355+05,2026-11-14 14:16:50.531189+05,ok,720,
+141,5,2026-11-14 14:16:52.021935+05,2026-11-14 14:17:46.84246+05,ok,586,
+142,6,2026-11-14 14:17:48.461395+05,2026-11-14 14:18:43.549108+05,ok,347,
+143,3,2026-11-14 14:20:14.915328+05,2026-11-14 14:20:16.891496+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+144,3,2026-11-14 14:25:18.512263+05,2026-11-14 14:25:21.710463+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+146,1,2026-11-15 10:20:32.250161+05,,running,0,
+145,1,2026-11-15 10:20:21.734182+05,2026-11-15 10:20:41.982097+05,ok,600,
+147,3,2026-11-15 10:20:43.012477+05,2026-11-15 10:20:50.776318+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+148,4,2026-11-15 10:20:52.208068+05,2026-11-15 10:22:29.038828+05,ok,720,
+149,5,2026-11-15 10:22:30.628828+05,2026-11-15 10:23:26.040908+05,ok,586,
+151,1,2026-11-15 10:23:27.164632+05,2026-11-15 10:23:39.547747+05,ok,600,
+152,3,2026-11-15 10:23:40.798639+05,2026-11-15 10:23:44.521707+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+153,4,2026-11-15 10:23:45.845718+05,2026-11-15 10:24:47.773728+05,ok,720,
+150,6,2026-11-15 10:23:26.956603+05,2026-11-15 10:24:50.184831+05,ok,282,
+154,5,2026-11-15 10:24:49.66287+05,2026-11-15 10:25:40.451665+05,ok,586,
+156,3,2026-11-15 10:26:22.275168+05,2026-11-15 10:26:32.709142+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+155,6,2026-11-15 10:25:41.473961+05,2026-11-15 10:26:54.589864+05,ok,249,
+157,3,2026-11-15 10:28:25.804355+05,2026-11-15 10:28:27.612362+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+158,3,2026-11-15 10:31:33.697592+05,2026-11-15 10:31:35.31668+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+159,3,2026-11-15 10:33:28.786313+05,2026-11-15 10:33:30.416273+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+160,1,2026-11-15 14:14:30.434083+05,2026-11-15 14:14:53.50163+05,ok,600,
+161,3,2026-11-15 14:14:58.844448+05,2026-11-15 14:15:52.858369+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+162,4,2026-11-15 14:15:57.300655+05,2026-11-15 14:19:05.265874+05,ok,720,
+163,5,2026-11-15 14:19:11.440877+05,2026-11-15 14:22:21.311592+05,ok,585,
+164,6,2026-11-15 14:22:26.551614+05,2026-11-15 14:27:37.035716+05,ok,161,
+165,3,2026-11-15 14:29:10.424738+05,2026-11-15 14:29:17.758071+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+166,3,2026-11-15 14:34:18.879563+05,2026-11-15 14:34:20.568016+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+167,1,2026-11-16 12:19:23.848365+05,2026-11-16 12:19:40.886236+05,ok,600,
+168,3,2026-11-16 12:19:44.03432+05,2026-11-16 12:21:21.486086+05,ok,1000,
+169,4,2026-11-16 12:21:30.264315+05,2026-11-16 12:21:51.440308+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+170,5,2026-11-16 12:22:01.280294+05,2026-11-16 12:22:51.034819+05,failed,0,RuntimeError: No product data on https://www.urbanoutfitters.com/womens-best-sellers (likely bot check)
+171,6,2026-11-16 12:22:58.805441+05,2026-11-16 12:28:36.195401+05,ok,231,
+172,4,2026-11-16 12:30:37.487969+05,2026-11-16 12:36:17.809021+05,ok,719,
+173,5,2026-11-16 12:36:31.340949+05,2026-11-16 12:39:49.247464+05,ok,571,
+174,1,2026-11-17 15:39:39.24467+05,2026-11-17 15:39:58.556613+05,ok,600,
+175,3,2026-11-17 15:40:00.050733+05,2026-11-17 15:40:48.585356+05,ok,1000,
+176,4,2026-11-17 15:40:52.770452+05,2026-11-17 15:42:22.472109+05,ok,720,
+177,5,2026-11-17 15:42:25.579447+05,2026-11-17 15:43:23.365041+05,ok,572,
+178,6,2026-11-17 15:43:25.564948+05,2026-11-17 15:44:35.340333+05,ok,202,
+179,1,2026-11-18 15:28:12.964301+05,2026-11-18 15:28:31.712517+05,ok,600,
+180,3,2026-11-18 15:28:32.929788+05,2026-11-18 15:29:11.726636+05,ok,1000,
+181,4,2026-11-18 15:29:13.062742+05,2026-11-18 15:29:17.415429+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+182,5,2026-11-18 15:29:19.084852+05,2026-11-18 15:30:13.15559+05,ok,559,
+183,6,2026-11-18 15:30:14.72779+05,2026-11-18 15:31:09.757453+05,ok,217,
+184,4,2026-11-18 15:32:41.437926+05,2026-11-18 15:32:46.093311+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+185,4,2026-11-18 15:37:47.807707+05,2026-11-18 15:38:43.854679+05,ok,720,
+186,1,2026-11-19 20:14:37.167091+05,2026-11-19 20:14:53.924987+05,ok,600,
+187,3,2026-11-19 20:14:55.658012+05,2026-11-19 20:15:41.756819+05,ok,1000,
+188,4,2026-11-19 20:15:43.942907+05,2026-11-19 20:16:52.311874+05,ok,720,
+189,5,2026-11-19 20:16:54.114095+05,2026-11-19 20:17:49.012965+05,ok,558,
+190,6,2026-11-19 20:17:50.231754+05,2026-11-19 20:18:41.774034+05,ok,261,
+191,1,2026-11-22 11:21:19.450731+05,2026-11-22 11:21:38.804927+05,ok,600,
+192,3,2026-11-22 11:21:41.524261+05,2026-11-22 11:21:57.877481+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+193,4,2026-11-22 11:21:58.869915+05,2026-11-22 11:22:48.406834+05,ok,720,
+194,5,2026-11-22 11:22:49.388801+05,2026-11-22 11:23:38.860506+05,ok,579,
+195,6,2026-11-22 11:23:39.668179+05,2026-11-22 11:24:26.454133+05,ok,282,
+196,3,2026-11-22 11:25:57.483554+05,2026-11-22 11:25:59.28062+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+197,3,2026-11-22 11:31:00.304522+05,2026-11-22 11:31:01.906698+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+198,1,2026-11-23 11:12:38.334318+05,2026-11-23 11:13:02.288156+05,ok,600,
+199,3,2026-11-23 11:13:04.546956+05,2026-11-23 11:13:50.479766+05,ok,1000,
+200,4,2026-11-23 11:13:53.171539+05,2026-11-23 11:14:02.568069+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+201,5,2026-11-23 11:14:03.99046+05,2026-11-23 11:15:23.587406+05,ok,556,
+202,6,2026-11-23 11:15:27.502664+05,2026-11-23 11:16:27.614187+05,ok,228,
+203,4,2026-11-23 11:18:00.820164+05,2026-11-23 11:19:13.017536+05,ok,719,
+204,1,2026-11-25 18:21:30.996149+05,2026-11-25 18:21:50.030823+05,ok,600,
+205,3,2026-11-25 18:22:01.604961+05,2026-11-25 18:22:46.554959+05,ok,1000,
+206,4,2026-11-25 18:22:49.596069+05,2026-11-25 18:24:21.045745+05,ok,720,
+207,5,2026-11-25 18:24:22.820706+05,2026-11-25 18:28:28.968499+05,failed,0,"Error: Page.goto: net::ERR_NETWORK_IO_SUSPENDED at https://www.urbanoutfitters.com/womens-new-arrivals?page=3
+Call log:
+  - navigating to ""https://www.urbanoutfitters.com/womens-new-arrivals?page=3"", waiting until ""domcontentloaded""
+"
+208,6,2026-11-25 18:28:31.695254+05,2026-11-25 18:28:37.709219+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to ""https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw"", waiting until ""domcontentloaded""
+"
+209,5,2026-11-25 18:30:09.315727+05,2026-11-25 18:30:57.837806+05,ok,588,
+210,6,2026-11-25 18:30:59.033027+05,2026-11-25 18:32:02.543309+05,ok,230,
+211,1,2026-11-26 12:27:11.789798+05,2026-11-26 12:27:29.121595+05,ok,600,
+212,3,2026-11-26 12:27:30.779731+05,2026-11-26 12:29:44.311917+05,ok,1000,
+213,4,2026-11-26 12:29:47.161469+05,2026-11-26 12:32:58.836934+05,ok,720,
+214,5,2026-11-26 12:33:06.049231+05,2026-11-26 12:35:27.421323+05,ok,561,
+215,6,2026-11-26 12:35:33.859183+05,2026-11-26 12:35:59.145062+05,failed,0,"Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to ""https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw"", waiting until ""domcontentloaded""
+"
+216,6,2026-11-26 12:37:43.081647+05,2026-11-26 12:38:39.261408+05,ok,228,
+217,1,2026-11-27 20:12:36.336242+05,2026-11-27 20:12:55.22848+05,ok,600,
+218,3,2026-11-27 20:12:59.884361+05,2026-11-27 20:15:07.249987+05,ok,1000,
+219,4,2026-11-27 20:15:23.70127+05,2026-11-27 20:17:51.81669+05,ok,719,
+220,5,2026-11-27 20:18:04.765975+05,2026-11-27 20:19:35.611992+05,ok,581,
+221,6,2026-11-27 20:19:43.352909+05,2026-11-27 20:21:19.846648+05,ok,141,
+222,1,2026-11-29 11:30:25.69764+05,2026-11-29 11:30:41.966556+05,ok,600,
+223,3,2026-11-29 11:30:43.130993+05,2026-11-29 11:30:50.412772+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+224,4,2026-11-29 11:30:52.141818+05,2026-11-29 11:31:49.975142+05,ok,720,
+225,5,2026-11-29 11:31:51.14053+05,2026-11-29 11:32:47.445494+05,ok,581,
+226,6,2026-11-29 11:32:48.548505+05,2026-11-29 11:33:36.17895+05,ok,199,
+227,3,2026-11-29 11:35:07.624307+05,2026-11-29 11:35:10.379+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+228,3,2026-11-29 11:40:12.643614+05,2026-11-29 11:40:16.654664+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+229,1,2026-12-01 12:00:26.306128+05,2026-12-01 12:00:43.786073+05,ok,600,
+230,3,2026-12-01 12:00:47.772105+05,2026-12-01 12:01:24.699163+05,ok,893,
+231,4,2026-12-01 12:01:26.261144+05,2026-12-01 12:02:38.015073+05,ok,719,
+232,5,2026-12-01 12:02:40.16073+05,2026-12-01 12:03:30.168853+05,ok,578,
+233,6,2026-12-01 12:03:31.744001+05,2026-12-01 12:04:18.038988+05,ok,226,
+234,1,2026-12-02 17:47:30.551511+05,2026-12-02 17:47:54.318963+05,ok,600,
+235,3,2026-12-02 17:47:55.597122+05,2026-12-02 17:48:31.380058+05,ok,893,
+236,4,2026-12-02 17:48:32.753689+05,2026-12-02 17:50:08.291805+05,ok,718,
+237,5,2026-12-02 17:50:09.977268+05,2026-12-02 17:51:14.593283+05,ok,562,
+238,6,2026-12-02 17:51:16.223413+05,2026-12-02 17:52:05.728492+05,ok,197,
+239,1,2026-12-04 21:16:36.177253+05,2026-12-04 21:17:02.194692+05,ok,600,
+240,3,2026-12-04 21:17:04.279838+05,2026-12-04 21:17:50.655266+05,ok,1000,
+241,4,2026-12-04 21:17:52.068347+05,2026-12-04 21:22:16.86975+05,ok,720,
+242,5,2026-12-04 21:22:18.452154+05,2026-12-04 21:23:53.583004+05,ok,572,
+243,6,2026-12-04 21:23:54.777029+05,2026-12-04 21:25:10.109007+05,ok,188,
+244,1,2026-12-05 19:21:36.871514+05,2026-12-05 19:21:50.616322+05,ok,600,
+245,3,2026-12-05 19:21:53.394765+05,2026-12-05 19:23:05.48358+05,ok,1000,
+246,4,2026-12-05 19:23:10.506697+05,2026-12-05 19:24:51.272443+05,ok,720,
+247,5,2026-12-05 19:24:54.619728+05,2026-12-05 19:25:57.634498+05,ok,569,
+248,6,2026-12-05 19:25:59.751596+05,2026-12-05 19:27:04.2612+05,ok,187,
+249,1,2026-12-06 14:10:37.613268+05,2026-12-06 14:10:55.97135+05,ok,600,
+250,3,2026-12-06 14:10:57.505979+05,2026-12-06 14:11:03.084804+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+251,4,2026-12-06 14:11:04.489375+05,2026-12-06 14:11:56.054645+05,ok,718,
+252,5,2026-12-06 14:11:57.539707+05,2026-12-06 14:12:53.717325+05,ok,568,
+253,6,2026-12-06 14:12:55.101445+05,2026-12-06 14:13:47.536228+05,ok,282,
+254,3,2026-12-06 14:15:19.698584+05,2026-12-06 14:15:22.633419+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+255,3,2026-12-06 14:20:25.729109+05,2026-12-06 14:20:30.254358+05,failed,0,"Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+256,1,2026-12-07 11:00:09.236566+05,2026-12-07 11:00:26.836626+05,ok,600,
+257,3,2026-12-07 11:00:28.917305+05,2026-12-07 11:01:08.316594+05,ok,1000,
+258,4,2026-12-07 11:01:10.618719+05,2026-12-07 11:02:41.820775+05,ok,719,
+259,5,2026-12-07 11:02:44.803266+05,2026-12-07 11:03:47.238097+05,ok,569,
+260,6,2026-12-07 11:03:49.702989+05,2026-12-07 11:04:52.705421+05,ok,210,
+261,1,2026-12-08 12:54:51.60748+05,2026-12-08 12:55:09.296775+05,ok,600,
+262,3,2026-12-08 12:55:10.719377+05,2026-12-08 12:55:45.872612+05,ok,1000,
+263,4,2026-12-08 12:55:47.593842+05,2026-12-08 12:57:02.11581+05,ok,720,
+264,5,2026-12-08 12:57:04.589206+05,2026-12-08 12:57:59.376355+05,ok,569,
+265,6,2026-12-08 12:58:01.105138+05,2026-12-08 12:58:59.604626+05,ok,206,
+266,1,2026-12-10 17:13:28.533248+05,2026-12-10 17:13:48.196344+05,ok,600,
+267,3,2026-12-10 17:13:49.368778+05,2026-12-10 17:14:30.250796+05,ok,1000,
+268,4,2026-12-10 17:14:31.948734+05,2026-12-10 17:15:44.542807+05,ok,719,
+269,5,2026-12-10 17:15:46.867849+05,2026-12-10 17:16:37.395048+05,ok,586,
+270,6,2026-12-10 17:16:38.505324+05,2026-12-10 17:17:32.709074+05,ok,308,
+271,1,2026-12-12 19:28:21.067902+05,2026-12-12 19:28:37.463927+05,ok,600,
+272,3,2026-12-12 19:28:38.61374+05,2026-12-12 19:29:20.830429+05,ok,1000,
+273,4,2026-12-12 19:29:22.288813+05,2026-12-12 19:30:38.303467+05,ok,719,
+274,5,2026-12-12 19:30:40.200918+05,2026-12-12 19:31:34.06698+05,ok,584,
+275,6,2026-12-12 19:31:35.604734+05,2026-12-12 19:32:47.914616+05,ok,199,
+276,1,2026-12-14 09:11:03.164262+05,2026-12-14 09:11:24.613661+05,ok,600,
+277,3,2026-12-14 09:11:25.754913+05,2026-12-14 09:11:55.21926+05,ok,1000,
+278,4,2026-12-14 09:11:56.531205+05,2026-12-14 09:13:00.957043+05,ok,720,
+279,5,2026-12-14 09:13:03.123253+05,2026-12-14 09:13:56.868297+05,ok,581,
+280,6,2026-12-14 09:13:58.759648+05,2026-12-14 09:14:43.924616+05,ok,201,
+281,1,2026-12-14 13:18:49.172008+05,2026-12-14 13:19:11.491493+05,ok,600,
+282,3,2026-12-14 13:19:12.321699+05,2026-12-14 13:19:46.140076+05,ok,1000,
+283,4,2026-12-14 13:19:47.42882+05,2026-12-14 13:20:44.985482+05,ok,720,
+284,5,2026-12-14 13:20:46.510595+05,2026-12-14 13:22:01.697415+05,ok,581,
+285,6,2026-12-14 13:22:02.960491+05,2026-12-14 13:22:50.700159+05,ok,207,
+286,1,2026-12-15 15:03:41.686015+05,2026-12-15 15:03:41.893499+05,failed,0,"DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+287,3,2026-12-15 15:03:44.264846+05,2026-12-15 15:03:55.127165+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+288,4,2026-12-15 15:03:57.900581+05,2026-12-15 15:04:05.206556+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+289,5,2026-12-15 15:04:07.720457+05,2026-12-15 15:04:14.759312+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.urbanoutfitters.com/womens-best-sellers
+Call log:
+  - navigating to ""https://www.urbanoutfitters.com/womens-best-sellers"", waiting until ""domcontentloaded""
+"
+290,6,2026-12-15 15:04:17.032231+05,2026-12-15 15:04:22.493302+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to ""https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw"", waiting until ""domcontentloaded""
+"
+291,1,2026-12-15 15:10:54.761116+05,2026-12-15 15:10:54.961902+05,failed,0,"DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+292,3,2026-12-15 15:10:57.04683+05,2026-12-15 15:11:00.984279+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+293,4,2026-12-15 15:11:03.462881+05,2026-12-15 15:11:09.437527+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+294,5,2026-12-15 15:11:11.713274+05,2026-12-15 15:11:17.654026+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.urbanoutfitters.com/womens-best-sellers
+Call log:
+  - navigating to ""https://www.urbanoutfitters.com/womens-best-sellers"", waiting until ""domcontentloaded""
+"
+295,6,2026-12-15 15:11:19.938073+05,2026-12-15 15:11:26.60336+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to ""https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw"", waiting until ""domcontentloaded""
+"
+296,1,2026-12-15 15:21:29.408408+05,2026-12-15 15:21:29.598731+05,failed,0,"DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+297,3,2026-12-15 15:21:32.254743+05,2026-12-15 15:21:36.83774+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.asos.com/
+Call log:
+  - navigating to ""https://www.asos.com/"", waiting until ""domcontentloaded""
+"
+298,4,2026-12-15 15:21:39.682952+05,2026-12-15 15:21:47.466661+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to ""https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits"", waiting until ""domcontentloaded""
+"
+299,5,2026-12-15 15:21:50.828242+05,2026-12-15 15:21:58.797796+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.urbanoutfitters.com/womens-best-sellers
+Call log:
+  - navigating to ""https://www.urbanoutfitters.com/womens-best-sellers"", waiting until ""domcontentloaded""
+"
+300,6,2026-12-15 15:22:01.563046+05,2026-12-15 15:22:09.501005+05,failed,0,"Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to ""https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw"", waiting until ""domcontentloaded""
+"

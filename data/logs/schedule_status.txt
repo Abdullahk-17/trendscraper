@@ -1,0 +1,7 @@
+
+Folder: \
+HostName:      DESKTOP-JFFEFM8
+TaskName:      \Trendscraper daily
+Next Run Time: N/A
+Status:        Disabled
+Logon Mode:    Interactive only

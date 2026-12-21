@@ -1,0 +1,190 @@
+
+== coverage overall
+first_day | last_day | days | snapshot_rows | products
+2026-10-20 | 2026-12-06 | 32 | 86850 | 21321
+
+== coverage per brand
+name | region | days | rows | products | rows_per_day
+Abercrombie & Fitch | US | 28 | 20154 | 1746 | 720
+American Eagle | US | 32 | 7213 | 758 | 225
+Urban Outfitters | US | 31 | 16883 | 1670 | 545
+ASOS | UK | 25 | 24800 | 11735 | 992
+Zara | UK | 32 | 17800 | 5412 | 556
+
+== scrape runs by brand and status
+name | status | count
+Abercrombie & Fitch | failed | 13
+Abercrombie & Fitch | ok | 32
+American Eagle | failed | 2
+American Eagle | ok | 35
+ASOS | failed | 27
+ASOS | ok | 29
+Urban Outfitters | failed | 6
+Urban Outfitters | ok | 35
+Zara | failed | 2
+Zara | ok | 42
+Zara | running | 1
+
+== days per brand with saved data, among all days the system ran
+name | days_with_data | run_days
+American Eagle | 32 | 32
+Zara | 32 | 32
+Urban Outfitters | 31 | 32
+Abercrombie & Fitch | 28 | 32
+ASOS | 25 | 32
+
+== tag coverage (share of active products with at least one tag of each type)
+tag_type | products | pct
+colour | 21375 | 99.3
+group | 19686 | 91.5
+garment | 18952 | 88.1
+fabric | 9137 | 42.5
+fit | 7306 | 34.0
+detail | 7048 | 32.8
+print | 4128 | 19.2
+
+== photo colour coverage
+with_photo_colour | total | pct
+20338 | 21517 | 94.5
+
+== top garments on women's bestseller lists, all days (share of bestseller rows)
+garment | rows | pct
+jeans | 2280 | 15.3
+top | 1147 | 7.7
+dress | 964 | 6.5
+t-shirt | 902 | 6.0
+cami | 811 | 5.4
+jumper | 761 | 5.1
+trousers | 494 | 3.3
+tank top | 463 | 3.1
+skirt | 388 | 2.6
+shorts | 360 | 2.4
+
+== top garments on men's bestseller lists, all days (share of bestseller rows)
+garment | rows | pct
+t-shirt | 2795 | 14.5
+jeans | 2093 | 10.9
+hoodie | 1262 | 6.5
+jumper | 1125 | 5.8
+jacket | 1091 | 5.7
+polo shirt | 834 | 4.3
+trousers | 822 | 4.3
+sweatshirt | 763 | 4.0
+shorts | 525 | 2.7
+trainers | 415 | 2.2
+
+== top colours on bestseller lists, UK vs US (share within region)
+colour | uk_pct | us_pct
+black | 45.0 | 26.3
+grey | 17.9 | 18.8
+brown | 8.5 | 8.5
+navy | 6.6 | 9.5
+burgundy | 7.9 | 6.2
+cream | 4.9 | 8.6
+blue | 2.5 | 9.2
+khaki | 1.6 | 2.9
+white | 1.4 | 2.4
+beige | 1.3 | 1.8
+
+== top fabrics on bestseller lists (share of bestseller rows)
+fabric | rows | pct
+knit | 1887 | 5.5
+cotton | 1086 | 3.2
+rib | 958 | 2.8
+lace | 941 | 2.8
+wool | 676 | 2.0
+fleece | 536 | 1.6
+linen | 480 | 1.4
+leather | 426 | 1.2
+
+== colour share on bestsellers: first 7 days vs last 7 days
+colour | first7_pct | last7_pct
+black | 35.1 | 33.8
+grey | 18.3 | 19.1
+navy | 7.6 | 8.9
+brown | 9.5 | 7.5
+cream | 6.6 | 7.1
+blue | 5.7 | 7.0
+burgundy | 7.2 | 6.5
+khaki | 2.2 | 2.3
+white | 2.1 | 1.6
+beige | 1.8 | 1.6
+red | 1.1 | 1.2
+green | 0.9 | 1.2
+
+== garment share on bestsellers: first 7 days vs last 7 days (biggest movers)
+garment | first7_pct | last7_pct | change
+jeans | 13.4 | 17.8 | 4.4
+jacket | 5.7 | 3.7 | -2.0
+shirt | 2.1 | 1.4 | -0.7
+tank top | 2.2 | 2.9 | 0.7
+overshirt | 1.3 | 0.6 | -0.7
+polo shirt | 2.8 | 3.5 | 0.6
+dress | 3.5 | 2.9 | -0.6
+flannel shirt | 0.6 | 1.2 | 0.6
+cardigan | 1.8 | 1.3 | -0.5
+trousers | 5.0 | 4.5 | -0.5
+scarf | 0.4 | 0.9 | 0.4
+puffer jacket | 0.8 | 0.4 | -0.4
+
+== first and last 7 days used
+first7 | last7
+2026-10-20, 2026-10-21, 2026-10-25, 2026-10-27, 2026-10-29, 2026-11-02, 2026-11-03 | 2026-11-27, 2026-11-29, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-05, 2026-12-06
+
+== persistence: days each bestseller product stayed on a list, per brand
+name | products | avg_days | median_days | max_days | brand_days | pct_on_half_or_more
+Abercrombie & Fitch | 507 | 19.6 | 27.0 | 28 | 28 | 69.4
+American Eagle | 290 | 10.3 | 5.0 | 31 | 32 | 29.0
+ASOS | 3573 | 2.7 | 2.0 | 24 | 25 | 1.2
+Urban Outfitters | 202 | 25.4 | 31.0 | 31 | 31 | 82.7
+Zara | 862 | 7.2 | 2.0 | 32 | 32 | 18.7
+
+== turnover: share of a day's bestsellers still on the list 7 collection days later
+name | pct_still_listed | start_days
+Abercrombie & Fitch | 93.7 | 19
+American Eagle | 58.9 | 25
+ASOS | 19.1 | 15
+Urban Outfitters | 93.0 | 24
+Zara | 62.7 | 25
+
+== longest-running bestsellers
+brand | name | days | best_rank
+American Eagle | AE Athletic Straight Jean | 32 | 1
+Zara | Water-Repellent Padded Jacket | 32 | 1
+Zara | Basic Heavyweight T-Shirt /03 | 32 | 1
+American Eagle | AE Dreamy Fleece Off-the-Shoulder Sweatshirt | 32 | 1
+Zara | 80% Down - 20% Feather Water-Repellent Jacket | 32 | 1
+Zara | Water-Repellent Technical Jacket | 32 | 2
+Zara | Lightweight Water-Repellent Padded Jacket | 32 | 2
+Zara | Technical Water-Repellent Hoodie Jacket | 32 | 2
+Zara | Basic Quarter-Zip Sweatshirt | 32 | 3
+Zara | Basic Slim Fit T-Shirt /01 | 32 | 4
+
+== prices per brand (bestsellers, last 7 days)
+name | currency | rows | median_price | pct_on_sale
+Abercrombie & Fitch | USD | 2514 | 75.0 | 2.3
+American Eagle | USD | 587 | 59.95 | 97.3
+ASOS | GBP | 1786 | 30.0 | 27.7
+Urban Outfitters | USD | 1101 | 49.0 | 10.3
+Zara | GBP | 1347 | 35.99 | 0.0
+
+== markdown share per brand over time (first 7 vs last 7 days, all lists)
+name | first7_pct_on_sale | last7_pct_on_sale
+Abercrombie & Fitch | 2.1 | 1.2
+American Eagle | 92.3 | 96.4
+ASOS | 0.1 | 14.8
+Urban Outfitters | 3.2 | 7.6
+Zara | 0.0 | 0.0
+
+== Abercrombie items with most people purchased (latest day)
+name | gender | rank | purchases_shown
+Essential Straight Open-Hem Sweatpant | men | 31 | 824
+Essential Straight Open-Hem Sweatpant | men | 64 | 342
+Sunday High Rise Wide Leg Sweatpant | women | 69 | 272
+Fierce Cologne | women | 32 | 265
+Fierce Cologne | men | 19 | 265
+Essential Slim Ribbed Henley | men | 15 | 252
+Premium Heavyweight 2.0 Tee | men | 3 | 244
+French Rib Half-Zip | men | 11 | 220
+
+DONE

@@ -1,3 +1,5 @@
+import { access } from "@/lib/access";
+import Locked from "@/components/Locked";
 import Link from "next/link";
 import Chip from "@/components/Chip";
 import ProductCard from "@/components/ProductCard";
@@ -23,7 +25,7 @@ function signal(best: number, pushed: number | null) {
   return null;
 }
 
-export default async function Trends({ searchParams }: { searchParams: SP }) {
+async function TrendsFull({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const type = TYPES.find((t) => t.key === sp.type)?.key ?? "colour";
   const gender = sp.gender === "men" ? "men" : sp.gender === "women" ? "women" : undefined;
@@ -135,4 +137,22 @@ export default async function Trends({ searchParams }: { searchParams: SP }) {
       )}
     </div>
   );
+}
+
+
+export default async function TrendsGate(props: Parameters<typeof TrendsFull>[0]) {
+  const a = await access();
+  if (!a.full) {
+    return (
+      <div>
+        <h1 className="display text-6xl sm:text-7xl">Colour and style trends</h1>
+        <p className="mt-3 max-w-[60ch] text-lg text-ink-2">Part of the full dashboard on the Growth and Premium plans.</p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <Locked title="Colour and style trends" level={a.level} height={300} />
+          <Locked title="Charts and downloadable PDF" level={a.level} height={300} />
+        </div>
+      </div>
+    );
+  }
+  return TrendsFull(props);
 }

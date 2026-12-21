@@ -1,0 +1,488 @@
+
+##### Run started 2026-12-15 14:58 #####
+  No internet after 5 minutes - trying anyway.
+
+=== Zara (UK) ===
+  FAILED: DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 827, in _request_once
+    c.perform()
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\curl.py", line 594, in perform
+    self._check_error(ret, "perform")
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\curl.py", line 320, in _check_error
+    raise error
+curl_cffi.curl.CurlError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\zara.py", line 88, in scrape
+    s.get(f"{BASE}{LOCALE}/", timeout=30)          # pick up cookies like a normal visitor
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 949, in get
+    return self.request(method="GET", url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 900, in request
+    return self._request_once(
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 834, in _request_once
+    raise error(str(e), e.code, rsp) from e
+curl_cffi.requests.exceptions.DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+
+=== ASOS (UK) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.asos.com/
+Call log:
+  - navigating to "https://www.asos.com/", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\asos.py", line 63, in scrape
+    page.goto(f"{BASE}/", wait_until="domcontentloaded", timeout=45000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.asos.com/
+Call log:
+  - navigating to "https://www.asos.com/", waiting until "domcontentloaded"
+
+
+=== Abercrombie & Fitch (US) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to "https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\abercrombie.py", line 98, in scrape
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to "https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits", waiting until "domcontentloaded"
+
+
+=== Urban Outfitters (US) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.urbanoutfitters.com/womens-best-sellers
+Call log:
+  - navigating to "https://www.urbanoutfitters.com/womens-best-sellers", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\urban_outfitters.py", line 91, in scrape
+    data = _load(page, f"{BASE}{path}" + (f"?page={n}" if n > 1 else ""))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\urban_outfitters.py", line 71, in _load
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.urbanoutfitters.com/womens-best-sellers
+Call log:
+  - navigating to "https://www.urbanoutfitters.com/womens-best-sellers", waiting until "domcontentloaded"
+
+
+=== American Eagle (US) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to "https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\american_eagle.py", line 79, in scrape
+    page.goto(f"{BASE}{path}", wait_until="domcontentloaded", timeout=60000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to "https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw", waiting until "domcontentloaded"
+
+
+Retrying in 1 min: zara, asos, abercrombie, uo, ae
+
+=== Zara (UK) ===
+  FAILED: DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 827, in _request_once
+    c.perform()
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\curl.py", line 594, in perform
+    self._check_error(ret, "perform")
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\curl.py", line 320, in _check_error
+    raise error
+curl_cffi.curl.CurlError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\zara.py", line 88, in scrape
+    s.get(f"{BASE}{LOCALE}/", timeout=30)          # pick up cookies like a normal visitor
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 949, in get
+    return self.request(method="GET", url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 900, in request
+    return self._request_once(
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 834, in _request_once
+    raise error(str(e), e.code, rsp) from e
+curl_cffi.requests.exceptions.DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+
+=== ASOS (UK) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.asos.com/
+Call log:
+  - navigating to "https://www.asos.com/", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\asos.py", line 63, in scrape
+    page.goto(f"{BASE}/", wait_until="domcontentloaded", timeout=45000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.asos.com/
+Call log:
+  - navigating to "https://www.asos.com/", waiting until "domcontentloaded"
+
+
+=== Abercrombie & Fitch (US) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to "https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\abercrombie.py", line 98, in scrape
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to "https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits", waiting until "domcontentloaded"
+
+
+=== Urban Outfitters (US) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.urbanoutfitters.com/womens-best-sellers
+Call log:
+  - navigating to "https://www.urbanoutfitters.com/womens-best-sellers", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\urban_outfitters.py", line 91, in scrape
+    data = _load(page, f"{BASE}{path}" + (f"?page={n}" if n > 1 else ""))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\urban_outfitters.py", line 71, in _load
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.urbanoutfitters.com/womens-best-sellers
+Call log:
+  - navigating to "https://www.urbanoutfitters.com/womens-best-sellers", waiting until "domcontentloaded"
+
+
+=== American Eagle (US) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to "https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\american_eagle.py", line 79, in scrape
+    page.goto(f"{BASE}{path}", wait_until="domcontentloaded", timeout=60000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to "https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw", waiting until "domcontentloaded"
+
+
+Retrying in 5 min: zara, asos, abercrombie, uo, ae
+
+=== Zara (UK) ===
+  FAILED: DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 827, in _request_once
+    c.perform()
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\curl.py", line 594, in perform
+    self._check_error(ret, "perform")
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\curl.py", line 320, in _check_error
+    raise error
+curl_cffi.curl.CurlError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\zara.py", line 88, in scrape
+    s.get(f"{BASE}{LOCALE}/", timeout=30)          # pick up cookies like a normal visitor
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 949, in get
+    return self.request(method="GET", url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 900, in request
+    return self._request_once(
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\curl_cffi\requests\session.py", line 834, in _request_once
+    raise error(str(e), e.code, rsp) from e
+curl_cffi.requests.exceptions.DNSError: Failed to perform, curl: (6) Could not resolve host: www.zara.com. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+
+=== ASOS (UK) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.asos.com/
+Call log:
+  - navigating to "https://www.asos.com/", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\asos.py", line 63, in scrape
+    page.goto(f"{BASE}/", wait_until="domcontentloaded", timeout=45000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.asos.com/
+Call log:
+  - navigating to "https://www.asos.com/", waiting until "domcontentloaded"
+
+
+=== Abercrombie & Fitch (US) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to "https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\abercrombie.py", line 98, in scrape
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits
+Call log:
+  - navigating to "https://www.abercrombie.com/shop/wd/womens?sort=metricorderedunits", waiting until "domcontentloaded"
+
+
+=== Urban Outfitters (US) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.urbanoutfitters.com/womens-best-sellers
+Call log:
+  - navigating to "https://www.urbanoutfitters.com/womens-best-sellers", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\urban_outfitters.py", line 91, in scrape
+    data = _load(page, f"{BASE}{path}" + (f"?page={n}" if n > 1 else ""))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\urban_outfitters.py", line 71, in _load
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.urbanoutfitters.com/womens-best-sellers
+Call log:
+  - navigating to "https://www.urbanoutfitters.com/womens-best-sellers", waiting until "domcontentloaded"
+
+
+=== American Eagle (US) ===
+  FAILED: Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to "https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw", waiting until "domcontentloaded"
+
+Traceback (most recent call last):
+  File "C:\Users\khana\Projects\Trendscraper\run.py", line 98, in run_one
+    items = mod.scrape()
+            ^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\scrapers\american_eagle.py", line 79, in scrape
+    page.goto(f"{BASE}{path}", wait_until="domcontentloaded", timeout=60000)
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18528, in goto
+    self._sync(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_page.py", line 564, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\khana\Projects\Trendscraper\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw
+Call log:
+  - navigating to "https://www.ae.com/us/en/c/women/bestsellers/brg_dyn_kk6r6txkiw", waiting until "domcontentloaded"
+
+
+=== Tagging new products ===
+  name tags written for 0 products
+  photo colour measured for 0 of 0 photos
+  coverage: photo_colour 92%, group 91%, garment 88%, colour 86%, fabric 41%, fit 34%, detail 33%, print 19%
+  tagging took 1s
+
+Schedule: Next Run Time:                        12/16/2026 11:00:00 AM | Status:                               Ready | Last Run Time:                        12/15/2026 2:58:29 PM | Last Result:                          0 | Task To Run:                          C:\Users\khana\Projects\Trendscraper\run_scheduled.bat
+
+Done: 0/5 brands saved. Still failing: zara, asos, abercrombie, uo, ae

@@ -1,0 +1,12 @@
+== activity (other sessions)
+  (19108, None, None, None, None, '<insufficient privilege>')
+  (3144, None, None, None, None, '<insufficient privilege>')
+  (17264, 'active', None, None, datetime.timedelta(seconds=332, microseconds=174153), '\n    WITH tot AS (\n      SELECT s.snapshot_date, s.list_type, b.region, count(*)::float AS')
+  (16920, 'active', None, None, datetime.timedelta(seconds=273, microseconds=31566), '\n    SELECT product_id, image_url, color, category, colour FROM (\n      SELECT p.id AS pro')
+  (13340, 'active', None, None, datetime.timedelta(seconds=273, microseconds=454213), '\n    WITH tot AS (\n      SELECT s.snapshot_date, s.list_type, b.region, count(*)::float AS')
+latest date: 2026-11-14
+counts: 0.11s -> (14726, 48756, 74155)
+v_product_tags colour: 0.09s -> (14615,)
+v_tag_daily colour latest: FAILED after 60.0s: canceling statement due to statement timeout
+colourSortItems: 0.59s -> (824,)
+done

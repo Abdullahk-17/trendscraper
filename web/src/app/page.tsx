@@ -2,50 +2,26 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import ColourSortClient from "@/components/ColourSortClient";
 import Ticker, { type TickerItem } from "@/components/Ticker";
-import Tilt from "@/components/Tilt";
+import ProductSlider, { type SlideItem } from "@/components/ProductSlider";
 import { swatchFor } from "@/lib/colors";
-import { brands, colourSortItems, dates, rising, stats, tagTrends, topPerBrand } from "@/lib/queries";
+import { colourSortItems, dates, rising, stats, tagTrends, topPerBrand } from "@/lib/queries";
 import { img, LIST_LABEL, money, pkr, prettyDate } from "@/lib/format";
-import { contactHref, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import type { BoardItem } from "@/lib/queries";
+import Reveal from "@/components/Reveal";
+import { PLANS, rs } from "@/lib/plans";
+import { currentSubscription } from "@/lib/account";
 
 export const dynamic = "force-dynamic";
 
-const SIGNALS: Record<string, { lists: string; extra: string }> = {
-  Zara: { lists: "New in for women and men, men's bestsellers", extra: "The order Zara chooses to feature" },
-  ASOS: { lists: "Selling fast, most hyped, new in", extra: "ASOS's own selling-fast flag" },
-  "Abercrombie & Fitch": { lists: "Best selling, ranked by units ordered", extra: "How many people bought it" },
-  "Urban Outfitters": { lists: "Best sellers and new arrivals", extra: "Markdowns as they happen" },
-  "American Eagle": { lists: "Bestsellers and new arrivals", extra: "Items marked trending, with units sold" },
-};
-
-const TIERS = [
-  {
-    name: "Starter",
-    price: "Rs 15,000",
-    who: "Boutiques and Instagram labels",
-    items: ["Monthly trend report", "Top 20 bestsellers with photos", "Colour and category summary"],
-  },
-  {
-    name: "Growth",
-    price: "Rs 45,000",
-    who: "Brands with an in-house design team",
-    items: ["Everything in Starter", "Dashboard access for your team", "Weekly rising-styles alert", "Top 50 by category"],
-    featured: true,
-  },
-  {
-    name: "Premium",
-    price: "From Rs 80,000",
-    who: "Larger brands and export manufacturers",
-    items: ["Everything in Growth", "Full data export to Excel", "A report built around your categories", "Local competitor tracking"],
-  },
-];
 
 export default async function Home() {
-  const [d, s, top, climbers, brandList, colours, garments, fits, sortItems] = await Promise.all([
-    dates(), stats(), topPerBrand(4), rising(4), brands(),
-    tagTrends({ tagType: "colour", limit: 6 }), tagTrends({ tagType: "garment", limit: 6 }), tagTrends({ tagType: "fit", limit: 5 }),
-    colourSortItems(14),
+  const [d, s, top, climbers, colours, garments, fits, sortItems] = await Promise.all([
+    dates(), stats(), topPerBrand(6), rising(4),
+    tagTrends({ tagType: "colour", limit: 7 }), tagTrends({ tagType: "garment", limit: 6 }), tagTrends({ tagType: "fit", limit: 5 }),
+    colourSortItems(18),
   ]);
+  const sub = await currentSubscription();
 
   // ticker: week-on-week movement when we have a week of history, otherwise today's share
   const tick = (r: { tag_value: string; share_now: number; delta: number | null }, suffix = ""): TickerItem =>
@@ -58,8 +34,8 @@ export default async function Home() {
     ...fits.slice(0, 4).map((r) => tick(r, ["mini", "midi", "maxi"].includes(r.tag_value) ? " lengths" : "")),
   ].sort(() => 0.5 - Math.random());
 
-  const sortColumns = colours.slice(0, 6).map((c) => ({ colour: c.tag_value, share: c.share_now, swatch: swatchFor(c.tag_value) }));
-  const sortData = sortItems.map((i) => ({ id: i.product_id, src: img(i), colour: i.colour }));
+  const sortColumns = colours.slice(0, 7).map((c) => ({ colour: c.tag_value, share: c.share_now, swatch: swatchFor(c.tag_value), delta: c.delta }));
+  const sortData = sortItems.slice(0, 84).map((i) => ({ id: i.product_id, src: img(i), colour: i.colour, swatch: swatchFor(i.colour) }));
 
   const cards = top.slice(0, 18).map((t) => ({
     id: t.product_id,
@@ -71,9 +47,15 @@ export default async function Home() {
     listLabel: LIST_LABEL[t.list_type] ?? t.list_type,
     price: [money(t.sale_price ?? t.price, t.currency), pkr(t.sale_price ?? t.price, t.currency)].filter(Boolean).join(", about "),
   }));
-  const numberOnes = brandList
-    .map((b) => top.find((t) => t.brand === b.name))
-    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+  // today's bestsellers, interleaved across retailers so the slider mixes stores
+  const byBrand = new Map<string, BoardItem[]>();
+  for (const t of top) byBrand.set(t.brand, [...(byBrand.get(t.brand) ?? []), t]);
+  const mixed: BoardItem[] = [];
+  for (let k = 0; mixed.length < top.length; k++) for (const list of byBrand.values()) if (list[k]) mixed.push(list[k]);
+  const slides: SlideItem[] = mixed.map((t) => ({
+    id: t.product_id, src: img(t), brand: t.brand, city: t.region === "UK" ? "London" : "New York", name: t.name, rank: t.rank,
+    list: LIST_LABEL[t.list_type] ?? t.list_type, price: money(t.sale_price ?? t.price, t.currency), pkr: pkr(t.sale_price ?? t.price, t.currency),
+  }));
 
   return (
     <main>
@@ -83,10 +65,11 @@ export default async function Home() {
         <header className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-6 py-5 sm:px-10">
           <span className="display pointer-events-auto text-3xl">{site.name}</span>
           <nav className="pointer-events-auto flex items-center gap-6 text-sm text-white/80">
-            <a href="#how" className="hidden hover:text-white sm:inline">How it works</a>
-            <a href="#pricing" className="hidden hover:text-white sm:inline">Pricing</a>
-            <Link href="/dashboard" className="rounded-full bg-paper px-4 py-2 font-medium text-ink hover:bg-white">
-              Open dashboard
+            <Link href="/how-it-works" className="draw hidden hover:text-white sm:inline">How it works</Link>
+            <Link href="/pricing" className="draw hidden hover:text-white sm:inline">Pricing</Link>
+            <Link href="/dashboard" className="draw hidden hover:text-white sm:inline">Dashboard</Link>
+            <Link href={sub ? "/account" : "/pricing"} className="lift rounded-full bg-paper px-4 py-2 font-medium text-ink hover:bg-white">
+              {sub ? sub.brand_name : "Get started"}
             </Link>
           </nav>
         </header>
@@ -100,7 +83,7 @@ export default async function Home() {
           </h1>
           <div className="pointer-events-auto mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-[46ch] text-base leading-relaxed text-white/80">
-              Trendrail reads the bestseller lists of five global fashion brands each day, so your design team sees
+              Trendrail follows the bestseller lists of leading international fashion retailers every day, so your design team sees
               what is selling abroad months before it reaches Lahore and Karachi.
             </p>
             <p className="num text-sm text-white/60">
@@ -113,41 +96,25 @@ export default async function Home() {
       <Ticker items={tickerItems} />
 
       {/* Today's number ones */}
-      <section className="px-6 py-20 sm:px-10">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <section className="overflow-hidden py-20">
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4 px-6 sm:px-10">
           <h2 className="display text-6xl sm:text-7xl">Top of the list this morning</h2>
           <Link href="/dashboard/bestsellers" className="text-dye underline-offset-4 hover:underline">
             See every list in the dashboard
           </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 xl:grid-cols-6">
-          {numberOnes.map((t) => (
-            <Link key={t.brand} href={`/dashboard/product/${t.product_id}`} className="group block">
-              <Tilt className="aspect-[3/4] overflow-hidden bg-paper-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img(t)} alt={t.name} loading="lazy" className="h-full w-full object-cover" />
-              </Tilt>
-              <p className="mt-3 text-sm text-ink-3">
-                {t.brand}, {t.region === "UK" ? "London" : "New York"}
-              </p>
-              <p className="mt-1 line-clamp-2 leading-snug">{t.name}</p>
-              <p className="num mt-1 text-ink-2">
-                {money(t.sale_price ?? t.price, t.currency)}
-                <span className="ml-2 text-ink-3">{pkr(t.sale_price ?? t.price, t.currency)}</span>
-              </p>
-            </Link>
-          ))}
-        </div>
+        </Reveal>
+        <ProductSlider items={slides} />
+        <p className="num mt-8 px-6 text-sm text-ink-3 sm:px-10">Hover to pause, drag to scroll, click any piece to see how it has moved.</p>
       </section>
 
       <ColourSortClient items={sortData} columns={sortColumns} />
 
       {/* How it works: a real sequence, so it is numbered */}
       <section id="how" className="border-t border-line px-6 py-20 sm:px-10">
-        <h2 className="display mb-12 text-6xl sm:text-7xl">How a trend reaches you</h2>
-        <ol className="grid gap-10 md:grid-cols-4">
+        <Reveal><h2 className="display mb-12 text-6xl sm:text-7xl">How a trend reaches you</h2></Reveal>
+        <Reveal as="ol" stagger className="grid gap-10 md:grid-cols-4">
           {[
-            ["Every morning", "Our scrapers visit each brand's bestseller and new-in pages and record every product's rank, price and stock."],
+            ["Every morning", "We follow what leading London and New York retailers are selling, and record each product's position, price and stock."],
             ["Day after day", "Each day is stored next to the last, so we can see what is climbing, what is holding, and what got marked down."],
             ["Read the photos", "Product images are tagged for colour, print and silhouette, which turns pictures into numbers we can compare."],
             ["To your inbox", "You get a monthly report and a dashboard showing what is selling and what to sample next."],
@@ -158,19 +125,19 @@ export default async function Home() {
               <p className="mt-2 max-w-[38ch] leading-relaxed text-ink-2">{body}</p>
             </li>
           ))}
-        </ol>
+        </Reveal>
       </section>
 
       {/* Climbing now */}
       {climbers.length > 0 && (
         <section className="bg-ink px-6 py-20 text-paper sm:px-10">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <h2 className="display text-6xl sm:text-7xl">Climbing this week</h2>
             <Link href="/dashboard/rising" className="text-tag underline-offset-4 hover:underline">
               All rising styles
             </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          </Reveal>
+          <Reveal stagger className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {climbers.map((c) => (
               <Link key={`${c.product_id}-${c.gender}`} href={`/dashboard/product/${c.product_id}`} className="group">
                 <div className="relative aspect-[3/4] overflow-hidden bg-ink-2">
@@ -184,87 +151,106 @@ export default async function Home() {
                 <p className="mt-1 line-clamp-2 leading-snug">{c.name}</p>
               </Link>
             ))}
-          </div>
+          </Reveal>
         </section>
       )}
 
-      {/* What we read */}
+      {/* What is inside */}
       <section className="px-6 py-20 sm:px-10">
-        <h2 className="display mb-10 text-6xl sm:text-7xl">Five brands, read daily</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left">
-            <thead className="text-sm text-ink-3">
-              <tr className="border-b border-ink">
-                <th className="py-3 pr-6 font-normal">Brand</th>
-                <th className="py-3 pr-6 font-normal">Store</th>
-                <th className="py-3 pr-6 font-normal">Lists we track</th>
-                <th className="py-3 font-normal">Extra signal</th>
-              </tr>
-            </thead>
-            <tbody>
-              {brandList.map((b) => (
-                <tr key={b.name} className="border-b border-line">
-                  <td className="py-4 pr-6 text-lg font-semibold">{b.name}</td>
-                  <td className="py-4 pr-6 text-ink-2">{b.region === "UK" ? "London" : "New York"}</td>
-                  <td className="py-4 pr-6 text-ink-2">{SIGNALS[b.name]?.lists}</td>
-                  <td className="py-4 text-ink-2">{SIGNALS[b.name]?.extra}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Reveal><h2 className="display mb-4 text-6xl sm:text-7xl">Inside the dashboard</h2></Reveal>
+        <Reveal><p className="mb-12 max-w-[60ch] text-lg text-ink-2">Five ways into the same data, each with charts you can download as a PDF for your design meeting.</p></Reveal>
+        <Reveal stagger className="grid gap-px bg-line md:grid-cols-5">
+          {[
+            ["Brands", "Pick a retailer and see what it sells most, which colours it is pushing, and how its prices and markdowns move."],
+            ["Categories", "Pick jeans, dresses or hoodies and see how every retailer is using it, in which fits and colours, at what price."],
+            ["Products", "Open any item to follow its position day by day, its price and its stock."],
+            ["Design trends", "Which designs are rising or cooling abroad, with a sampling brief for each: colours, fabrics, details, price."],
+            ["Prices", "What the bestsellers cost, converted to rupees, and who is discounting."],
+          ].map(([t, b], i) => (
+            <div key={t} className="bg-paper p-6">
+              <span className="num text-sm text-ink-3">0{i + 1}</span>
+              <h3 className="mt-2 text-xl font-semibold">{t}</h3>
+              <p className="mt-2 leading-relaxed text-ink-2">{b}</p>
+            </div>
+          ))}
+        </Reveal>
       </section>
 
       {/* Pricing */}
       <section id="pricing" className="border-t border-line px-6 py-20 sm:px-10">
-        <h2 className="display text-6xl sm:text-7xl">Cheaper than one trip to a trade fair</h2>
-        <p className="mt-4 max-w-[60ch] leading-relaxed text-ink-2">
-          Monthly plans, cancel any time. Your first report is free so you can judge it against your own sell-through.
-        </p>
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {TIERS.map((t) => (
-            <div
-              key={t.name}
-              className={
-                t.featured
-                  ? "flex flex-col bg-ink p-8 text-paper"
-                  : "flex flex-col border border-ink/25 p-8"
-              }
-            >
+        <Reveal>
+          <h2 className="display text-6xl sm:text-7xl">Priced for growing local brands</h2>
+          <p className="mt-4 max-w-[60ch] leading-relaxed text-ink-2">
+            Monthly plans in rupees, cancel any time. Pick one and your dashboard opens straight away.
+          </p>
+        </Reveal>
+        <Reveal stagger className="mt-12 grid gap-6 lg:grid-cols-3">
+          {PLANS.map((t) => (
+            <div key={t.id} className={`lift flex flex-col p-8 ${t.featured ? "bg-ink text-paper" : "border border-ink/25"}`}>
               <h3 className="text-xl font-semibold">{t.name}</h3>
               <p className={t.featured ? "mt-1 text-white/70" : "mt-1 text-ink-3"}>{t.who}</p>
               <p className="display mt-8 text-5xl">
-                {t.price}
-                <span className={`ml-2 align-middle text-base font-normal ${t.featured ? "text-white/60" : "text-ink-3"}`} style={{ fontStretch: "100%" }}>
-                  a month
-                </span>
+                {rs(t.monthly)}
+                <span className={`ml-2 align-middle text-base font-normal ${t.featured ? "text-white/60" : "text-ink-3"}`} style={{ fontStretch: "100%" }}>a month</span>
               </p>
               <ul className="mt-8 flex-1 space-y-3">
-                {t.items.map((i) => (
-                  <li key={i} className="flex gap-3">
-                    <span aria-hidden className={t.featured ? "text-tag" : "text-dye"}>+</span>
-                    {i}
-                  </li>
+                {t.features.slice(0, 4).map((i) => (
+                  <li key={i} className="flex gap-3"><span aria-hidden className={t.featured ? "text-tag" : "text-dye"}>+</span>{i}</li>
                 ))}
               </ul>
-              <a
-                href={contactHref(`Trendrail ${t.name} plan`)}
-                className={
-                  t.featured
-                    ? "mt-10 rounded-full bg-tag px-5 py-3 text-center font-semibold text-ink hover:bg-white"
-                    : "mt-10 rounded-full border border-ink px-5 py-3 text-center font-semibold hover:bg-ink hover:text-paper"
-                }
+              <Link
+                href={`/checkout?plan=${t.id}`}
+                className={t.featured
+                  ? "mt-10 rounded-full bg-tag px-5 py-3 text-center font-semibold text-ink hover:bg-white"
+                  : "mt-10 rounded-full border border-ink px-5 py-3 text-center font-semibold hover:bg-ink hover:text-paper"}
               >
-                Get a free sample report
-              </a>
+                Choose {t.name}
+              </Link>
+            </div>
+          ))}
+        </Reveal>
+        <Reveal className="mt-8"><Link href="/pricing" className="draw text-dye">Compare every feature →</Link></Reveal>
+      </section>
+
+      <footer className="relative overflow-hidden bg-ink text-paper">
+        <div className="grid gap-12 px-6 pb-10 pt-20 sm:px-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <p className="display text-5xl">{site.name}</p>
+            <p className="mt-4 max-w-[38ch] leading-relaxed text-white/70">
+              What London and New York are buying, read every morning and turned into design briefs for Pakistani fashion brands.
+            </p>
+            <Link href="/dashboard/designs" className="lift mt-8 inline-block rounded-full bg-tag px-6 py-3 font-semibold text-ink">
+              Try the free preview
+            </Link>
+          </div>
+          {[
+            ["Product", [["Design trends", "/dashboard/designs"], ["Brands", "/dashboard/brands"], ["Categories", "/dashboard/categories"], ["Bestsellers", "/dashboard/bestsellers"]]],
+            ["Plans", [["Starter", "/checkout?plan=starter"], ["Growth", "/checkout?plan=growth"], ["Premium", "/checkout?plan=premium"], ["Compare plans", "/pricing"]]],
+            ["Trendrail", [["How it works", "/how-it-works"], ["Your account", "/account"], ["Monthly report", "/account/report"]]],
+          ].map(([h, links]) => (
+            <div key={h as string}>
+              <p className="num text-xs uppercase tracking-[0.25em] text-tag">{h as string}</p>
+              <ul className="mt-5 space-y-3">
+                {(links as string[][]).map(([t, href]) => (
+                  <li key={href}><Link href={href} className="draw text-white/80 hover:text-white">{t}</Link></li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
-      </section>
-
-      <footer className="flex flex-col gap-3 border-t border-line px-6 py-10 text-sm text-ink-3 sm:flex-row sm:justify-between sm:px-10">
-        <span>{site.name}. Built in Karachi.</span>
-        <span>Data from public brand websites. Prices converted to rupees at approximate rates.</span>
+        <div aria-hidden className="ticker relative select-none overflow-hidden border-y border-white/10 py-4">
+          <div className="ticker-track flex w-max">
+            {[0, 1].map((k) => (
+              <span key={k} className="display flex shrink-0 items-center gap-10 pr-10 text-[clamp(4rem,12vw,10rem)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(228,232,238,.35)]">
+                <span>Spot it</span><span className="text-tag [-webkit-text-stroke:0]">✦</span><span>Brief it</span><span className="text-tag [-webkit-text-stroke:0]">✦</span><span>Make it here</span><span className="text-tag [-webkit-text-stroke:0]">✦</span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 px-6 py-6 text-sm text-white/50 sm:flex-row sm:justify-between sm:px-10">
+          <span>© 2026 {site.name}. Built in Karachi.</span>
+          <span>Lists checked {prettyDate(d.latest)} · Data from public retailer websites · Prices in rupees at approximate rates</span>
+        </div>
       </footer>
     </main>
   );

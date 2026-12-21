@@ -1,0 +1,8 @@
+id,name,region,base_url,active
+1,Zara,UK,https://www.zara.com/uk/,t
+3,ASOS,UK,https://www.asos.com/,t
+4,Abercrombie & Fitch,US,https://www.abercrombie.com/shop/us,t
+5,Urban Outfitters,US,https://www.urbanoutfitters.com/,t
+6,American Eagle,US,https://www.ae.com/us/en,t
+2,H&M,UK,https://www2.hm.com/en_gb/,f
+31,Bershka,UK,https://www.bershka.com/gb/,f
